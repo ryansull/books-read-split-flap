@@ -1,0 +1,15 @@
+# WiFi details and keys: this repo is public
+secrets.yaml
+
+# ESPHome / PlatformIO build output
+.esphome/
+.pioenvs/
+.piolibdeps/
+firmware/build/
+firmware/tests/test_core
+*.bin
+*.elf
+
+__pycache__/
+.venv/
+.DS_Store

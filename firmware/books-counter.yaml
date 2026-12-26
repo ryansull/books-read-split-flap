@@ -1,0 +1,162 @@
+# Books-read split-flap counter.
+# Board: Waveshare ESP32-S3-Zero-M. Copy secrets.example.yaml to secrets.yaml first.
+
+substitutions:
+  name: books-counter
+  friendly_name: Books Counter
+  # The Home Assistant helper to show.
+  books_entity: input_number.books_read
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.12.0
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [split_flap]
+
+# Logs go over USB, which leaves GPIO43 and 44 free.
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ${friendly_name} Setup
+    password: !secret fallback_password
+
+captive_portal:
+
+split_flap:
+  id: counter
+  digits:
+    # Left to right. Motor pins are IN1, IN2, IN3, IN4 on each driver board.
+    # If a drum turns the wrong way, add `reverse: true` to that digit.
+    # If "Magnet" reads on when the magnet is away, set that sensor's
+    # `inverted` to true.
+    # Keep sensors off GPIO43: the chip drives that pin at start-up, which is
+    # harmless to a motor driver but would fight a sensor's output.
+    - motor_pins: [GPIO1, GPIO2, GPIO3, GPIO4]
+      sensor_pin:
+        number: GPIO12
+        inverted: false
+    - motor_pins: [GPIO5, GPIO6, GPIO7, GPIO8]
+      sensor_pin:
+        number: GPIO13
+        inverted: false
+    - motor_pins: [GPIO9, GPIO10, GPIO11, GPIO43]  # GPIO43 is marked TX
+      sensor_pin:
+        number: GPIO44  # marked RX
+        inverted: false
+
+sensor:
+  - platform: homeassistant
+    id: books_read
+    entity_id: ${books_entity}
+    on_value:
+      - lambda: id(counter).set_value(x);
+
+  - platform: template
+    name: Number Shown
+    icon: mdi:book-open-page-variant
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      const int value = id(counter).get_value();
+      return value < 0 ? NAN : value;
+
+binary_sensor:
+  - platform: template
+    name: Fault
+    device_class: problem
+    entity_category: diagnostic
+    lambda: return id(counter).has_fault();
+
+  # On while each drum's magnet is at its sensor. Use these to set the trimmers.
+  - platform: template
+    name: Digit 1 Magnet
+    entity_category: diagnostic
+    lambda: return id(counter).magnet_seen(0);
+  - platform: template
+    name: Digit 2 Magnet
+    entity_category: diagnostic
+    lambda: return id(counter).magnet_seen(1);
+  - platform: template
+    name: Digit 3 Magnet
+    entity_category: diagnostic
+    lambda: return id(counter).magnet_seen(2);
+
+button:
+  - platform: template
+    name: Re-home
+    icon: mdi:home-search
+    entity_category: config
+    on_press:
+      - lambda: id(counter).home();
+  - platform: template
+    name: Test
+    icon: mdi:rotate-right
+    entity_category: diagnostic
+    on_press:
+      - lambda: id(counter).start_test();
+
+# Half-steps from the magnet to the first blank flap. One flap is about 170.
+number:
+  - platform: template
+    id: offset_1
+    name: Digit 1 Offset
+    icon: mdi:tune-vertical
+    entity_category: config
+    mode: box
+    min_value: 0
+    max_value: 4075
+    step: 1
+    lambda: return id(counter).get_offset(0);
+    set_action:
+      - lambda: id(counter).set_offset(0, x);
+      - component.update: offset_1
+  - platform: template
+    id: offset_2
+    name: Digit 2 Offset
+    icon: mdi:tune-vertical
+    entity_category: config
+    mode: box
+    min_value: 0
+    max_value: 4075
+    step: 1
+    lambda: return id(counter).get_offset(1);
+    set_action:
+      - lambda: id(counter).set_offset(1, x);
+      - component.update: offset_2
+  - platform: template
+    id: offset_3
+    name: Digit 3 Offset
+    icon: mdi:tune-vertical
+    entity_category: config
+    mode: box
+    min_value: 0
+    max_value: 4075
+    step: 1
+    lambda: return id(counter).get_offset(2);
+    set_action:
+      - lambda: id(counter).set_offset(2, x);
+      - component.update: offset_3
