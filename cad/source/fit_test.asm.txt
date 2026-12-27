@@ -1,0 +1,23 @@
+partdown 3
+assembly "Fit test" {
+  // Print these first: one real drum, four real flaps and two gauges. Spin the drum on the axle and watch the flaps drop.
+  use hub_gauge = part("test_hub.part")
+  use wall_gauge = part("test_plate.part")
+  use drum = part("drum_body.part")
+  use wheel = part("drum_wheel.part")
+  use cap = part("drum_cap.part")
+  use flap_a = assembly("flap_1.asm")
+  use flap_b = assembly("flap_2.asm")
+  use flap_c = assembly("flap_3.asm")
+  use flap_d = assembly("flap_4.asm")
+  frame wall_at = place(origin: [80 mm, 0, 40 mm], z: [0, 0, 1])
+  joint wall_joint = fixed(wall_at, wall_gauge.seat, same_way: true)
+  frame drum_at = place(origin: [19 mm, 0, 27.6 mm], z: [1, 0, 0], x: [0, 0, -1])
+  joint drum_joint = fixed(drum_at, drum.seat, same_way: true)
+  joint wheel_joint = fixed(drum.seat, wheel.seat, same_way: true)
+  joint cap_joint = fixed(drum.seat, cap.seat, same_way: true)
+  joint flap_joint_a = fixed(drum.hinge_0, flap_a.card.pin, same_way: true)
+  joint flap_joint_b = fixed(drum.hinge_6, flap_b.card.pin, same_way: true, offset_b: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0]))
+  joint flap_joint_c = fixed(drum.hinge_12, flap_c.card.pin, same_way: true, offset_b: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint flap_joint_d = fixed(drum.hinge_18, flap_d.card.pin, same_way: true, offset_b: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0]))
+}

@@ -1,0 +1,66 @@
+partdown 3
+part "Clock case" {
+  material "PLA"
+  color "#2ba39b"
+  made by print(walls: 4, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param depth = 103 mm in 96..115 mm "Case depth without the back"
+  param pitch = 71.5 mm in 71..72 mm "Digit spacing"
+  param seam = 79 mm in 78..80 mm "Height of the flap seam"
+  param wall = 4 mm in 3..4 mm "Wall"
+  sketch ring_plan on xz(-depth) { ring_wall = rect(244 mm, 124 mm, center: [0, 80 mm], corner: 45 mm) - rect(244 mm - 2 * wall, 124 mm - 2 * wall, center: [0, 80 mm], corner: 45 mm - wall) }
+  case_ring = extrude(ring_plan, depth)
+  soft_front = fillet(edges(near: [0, 0, 142 mm]), 2.8 mm)
+  // Four tabs behind the face. Their screws go in from the back.
+  sketch tab_plan on yz(-41 mm) { tabs = polygon([[12.2 mm, 139 mm], [12.2 mm, 129 mm], [15.4 mm, 129 mm], [25.4 mm, 139 mm]]) + polygon([[12.2 mm, 21 mm], [12.2 mm, 31 mm], [15.4 mm, 31 mm], [25.4 mm, 21 mm]]) }
+  left_tabs = extrude(tab_plan, 10 mm)
+  sketch tab_plan_2 on yz(31 mm) { tabs = polygon([[12.2 mm, 139 mm], [12.2 mm, 129 mm], [15.4 mm, 129 mm], [25.4 mm, 139 mm]]) + polygon([[12.2 mm, 21 mm], [12.2 mm, 31 mm], [15.4 mm, 31 mm], [25.4 mm, 21 mm]]) }
+  right_tabs = extrude(tab_plan_2, 10 mm)
+  // why: four tubes lead each deep screw and the driver straight to its hole.
+  sketch tube_plan on xz(-depth) {
+    tube = circle(r: 4.6 mm, center: [36 mm, 53 mm]) + rect(9.2 mm, 4.4 mm, center: [36 mm, 56 mm])
+    four = tube + mirror(tube, across: y)
+    outline = move(four + mirror(four, across: x), by: [0, 80 mm])
+  }
+  tubes = extrude(tube_plan, depth - 20 mm)
+  sketch tab_holes_far on xz(-11 mm) { holes = circle(d: 3.4 mm, center: [-36 mm, 133 mm]) + circle(d: 3.4 mm, center: [36 mm, 133 mm]) + circle(d: 3.4 mm, center: [-36 mm, 27 mm]) + circle(d: 3.4 mm, center: [36 mm, 27 mm]) }
+  tab_screws = cut(tab_holes_far, depth: 10 mm)
+  sketch head_plan on xz(-15.4 mm) { holes = circle(d: 6.8 mm, center: [-36 mm, 133 mm]) + circle(d: 6.8 mm, center: [36 mm, 133 mm]) + circle(d: 6.8 mm, center: [-36 mm, 27 mm]) + circle(d: 6.8 mm, center: [36 mm, 27 mm]) }
+  head_pockets = cut(head_plan, depth: depth)
+  // Small ledges stop the ends of the face from pushing in.
+  sketch ledge_plan on xy(68 mm) { ledge = polygon([[118.5 mm, 8.2 mm], [115.6 mm, 8.2 mm], [118.5 mm, 11.1 mm]])
+    ledges = ledge + mirror(ledge, across: y) }
+  ledges = extrude(ledge_plan, 24 mm)
+  // why: the left motor nearly reaches the wall, so the wall is 1.2 mm thinner along its way in from the back.
+  sketch motor_plan on xz(-12 mm) { motor_room = rect(238.4 mm, 118.4 mm, center: [0, 80 mm], corner: 42.2 mm) & rect(16 mm, 42 mm, center: [-116 mm, 69 mm]) }
+  motor_room = cut(motor_plan, depth: 95 mm)
+  // Four corner posts for the back's screws.
+  sketch post_plan_up on xz(-depth) { posts = move(repeat(circle(d: 9 mm), at: mirrored([[109.5 mm, 35.75 mm]], across: both)), by: [0, 80 mm]) }
+  posts = extrude(post_plan_up, 16 mm)
+  back_pilots = hole(posts.start.near([109.5 mm, depth, 115.75 mm]), at: [[-109.5 mm, depth, 115.75 mm], [109.5 mm, depth, 115.75 mm], [-109.5 mm, depth, 44.25 mm], [109.5 mm, depth, 44.25 mm]], d: 2.6 mm, depth: 9 mm)
+  // Thicker floor where each leg screws on.
+  sketch pad_plan on yz(56 mm) { pads = polygon([[8 mm, 21 mm], [28 mm, 21 mm], [28 mm, 22 mm], [25 mm, 25 mm], [8 mm, 25 mm]]) + polygon([[78 mm, 21 mm], [98 mm, 21 mm], [98 mm, 22 mm], [95 mm, 25 mm], [78 mm, 25 mm]]) }
+  right_pads = extrude(pad_plan, 20 mm)
+  left_pads = mirror(right_pads, across: yz)
+  // why: one small tooth beside each screw stops the leg turning, so its lean stays outward.
+  sketch tooth_plan on yz(69.4 mm) { teeth = polygon([[16.4 mm, 18.2 mm], [16.4 mm, 16 mm], [17.6 mm, 16 mm], [19.6 mm, 18 mm], [19.6 mm, 18.2 mm]]) + polygon([[86.4 mm, 18.2 mm], [86.4 mm, 16 mm], [87.6 mm, 16 mm], [89.6 mm, 18 mm], [89.6 mm, 18.2 mm]]) }
+  right_teeth = extrude(tooth_plan, 3.2 mm)
+  left_teeth = mirror(right_teeth, across: yz)
+  sketch leg_hole_plan on xy(25 mm) { holes = repeat(circle(d: 3.4 mm), at: [[66 mm, 18 mm], [66 mm, 88 mm], [-66 mm, 18 mm], [-66 mm, 88 mm]]) }
+  leg_holes = cut(leg_hole_plan, depth: 9 mm)
+  sketch leg_head_plan on xy(25 mm) { heads = repeat(circle(d: 6.6 mm), at: [[66 mm, 18 mm], [66 mm, 88 mm], [-66 mm, 18 mm], [-66 mm, 88 mm]]) }
+  leg_heads = cut(leg_head_plan, depth: 4 mm)
+  // The winding knob's stem glues in here.
+  sketch knob_plan on yz(122 mm) { knob_socket = circle(d: 10.3 mm, center: [44 mm, 80 mm]) }
+  knob_socket = cut(knob_plan, depth: 2.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tab_heads = place(origin: [-36 mm, 15.4 mm, 133 mm], z: [0, 1, 0])
+  frame tab_heads_2 = place(origin: [36 mm, 15.4 mm, 133 mm], z: [0, 1, 0])
+  frame tab_heads_3 = place(origin: [-36 mm, 15.4 mm, 27 mm], z: [0, 1, 0])
+  frame tab_heads_4 = place(origin: [36 mm, 15.4 mm, 27 mm], z: [0, 1, 0])
+  frame leg_heads_1 = place(origin: [66 mm, 18 mm, 21 mm], z: [0, 0, 1])
+  frame leg_heads_2 = place(origin: [66 mm, 88 mm, 21 mm], z: [0, 0, 1])
+  frame leg_heads_3 = place(origin: [-66 mm, 18 mm, 21 mm], z: [0, 0, 1])
+  frame leg_heads_4 = place(origin: [-66 mm, 88 mm, 21 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, depth, 80 mm], z: [0, 1, 0], x: [0.7071, 0, 0.7071])
+}

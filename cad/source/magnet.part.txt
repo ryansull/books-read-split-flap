@@ -1,0 +1,10 @@
+partdown 3
+part "Magnet 4 x 2 mm" {
+  material "NdFeB" (density: 7500 kg/m3)
+  color "#d5d8da"
+  bought
+  designation "Neodymium disc magnet 4 x 2 mm"
+  sketch disc_plan on xy { disc = circle(d: 4 mm) }
+  disc = extrude(disc_plan, 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

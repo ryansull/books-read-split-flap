@@ -1,0 +1,17 @@
+partdown 3
+part "Waveshare ESP32-S3-Zero-M" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#22354f"
+  bought
+  designation "Waveshare ESP32-S3-Zero-M"
+  // Aerial at the top, away from the wires. The USB socket faces down, inside the case. Chips face the back panel.
+  sketch board_plan on xy { board = rect(18 mm, 23.5 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch usb_plan on xy { usb = rect(9 mm, 7.4 mm, center: [0, -8.6 mm]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  sketch pin_plan on xy(1.2 mm) { rows = rect(2.5 mm, 22.5 mm, center: [-7.6 mm, 0]) + rect(2.5 mm, 22.5 mm, center: [7.6 mm, 0]) }
+  rows = extrude(pin_plan, 2.5 mm)
+  sketch post_plan on xy(3.7 mm) { posts = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-7.62 mm, -10.16 mm], to: [-7.62 mm, 10.16 mm], count: 9)) + repeat(rect(0.64 mm, 0.64 mm), at: row(from: [7.62 mm, -10.16 mm], to: [7.62 mm, 10.16 mm], count: 9)) }
+  posts = extrude(post_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

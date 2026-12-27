@@ -1,0 +1,16 @@
+partdown 3
+part "Knob" {
+  material "PLA"
+  color "#c8a04a"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // For looks only. It is glued on and turns nothing.
+  sketch knob_plan on yz(122.3 mm) { knob = circle(d: 20 mm) + spin(circle(d: 2 mm, center: [9.7 mm, 0]), count: 24) }
+  knob = extrude(knob_plan, 6 mm)
+  stem_face = chamfer(edges(knob.end), 0.6 mm)
+  sketch stem_plan on yz(120 mm) { stem = circle(d: 10 mm) }
+  stem = extrude(stem_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [128.3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

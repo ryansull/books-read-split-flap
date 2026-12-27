@@ -1,0 +1,31 @@
+partdown 3
+part "Drum cap" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param rim_r = 17.1 mm in 17..17.3 mm "Drum end radius"
+  param bore_d = 5.4 mm in 5.2..5.8 mm "Bearing hole"
+  // The cap's rim closes the slots, so no flap can climb out.
+  sketch plate_plan on yz(22.2 mm) { plate = circle(r: rim_r) }
+  plate = extrude(plate_plan, 1.4 mm, down: true)
+  sketch rim_plan on yz(20.9 mm) { rim = circle(r: rim_r) - circle(r: 16.25 mm) }
+  rim = extrude(rim_plan, 2 mm, down: true)
+  // The plug centres the cap in the wheel, locks the wheel's snap fingers and runs on the lid's axle.
+  sketch plug_plan on yz(20.9 mm) { plug = circle(r: 8.45 mm) }
+  plug = extrude(plug_plan, 4.6 mm, down: true)
+  // Three ribs drop into the wheel's notches. With the lid on, the cap can't lift out of them or turn.
+  sketch rib_plan on yz(20.9 mm) { ribs = spin(rect(0.8 mm, 2.6 mm, center: [0, 11.4 mm]), count: 3) }
+  ribs = extrude(rib_plan, 0.9 mm, down: true)
+  // why: this gate lets one flap pin in at a time, so one person can load all 24 flaps with the cap already on.
+  sketch gate_plan on yz(20.8 mm) { gate = rect(3 mm, 1.7 mm, center: [-17 mm, 0]) }
+  gate = cut(gate_plan, depth: 2 mm)
+  // An arrow on the outside points at the gate.
+  sketch arrow_plan on yz(22.2 mm) { arrow = polygon([[-15.6 mm, 0], [-12 mm, 1.8 mm], [-12 mm, -1.8 mm]]) }
+  arrow = cut(arrow_plan, depth: 0.4 mm)
+  sketch bore_plan on yz(22.2 mm) { bore = circle(d: bore_d) }
+  bore = cut(bore_plan)
+  bore_entry = chamfer(edges(plate.start, bore), 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [22.2 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

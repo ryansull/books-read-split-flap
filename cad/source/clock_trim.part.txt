@@ -1,0 +1,24 @@
+partdown 3
+part "Gold frames and ring" {
+  material "PLA"
+  color "#c8a04a"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "face")
+  or made by print(process: "SLS"), material "PA12"
+  param depth = 103 mm in 96..115 mm "Case depth without the back"
+  param pitch = 71.5 mm in 71..72 mm "Digit spacing"
+  param seam = 79 mm in 78..80 mm "Height of the flap seam"
+  param win_w = 45 mm in 44..45.4 mm "Window width"
+  param win_top = 32.2 mm in 31.8..33 mm "Window above the seam"
+  param win_low = 35 mm in 34..36 mm "Window below the seam"
+  param rim = 1.8 mm in 1.2..3 mm "Window frame"
+  param inlay = 0.6 mm in 0.4..1 mm "Colour depth"
+  sketch trim_plan on xz(-5 mm) {
+    frame_0 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [-pitch, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [-pitch, seam + (win_top - win_low) / 2])
+    frame_1 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [0 mm, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [0 mm, seam + (win_top - win_low) / 2])
+    frame_2 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [pitch, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [pitch, seam + (win_top - win_low) / 2])
+    ring_line = rect(233 mm, 113 mm, center: [0, 80 mm], corner: 39.5 mm) - rect(230 mm, 110 mm, center: [0, 80 mm], corner: 38 mm)
+    outline = frame_0 + frame_1 + frame_2 + ring_line
+  }
+  trim = extrude(trim_plan, inlay, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

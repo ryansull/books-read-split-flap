@@ -1,0 +1,23 @@
+partdown 3
+part "Hall sensor KY-024" {
+  material "PLA"
+  color "#a3282c"
+  bought
+  designation "KY-024 linear Hall sensor module, run at 3.3 V"
+  // rough: boards differ, up to 45 x 15 mm. Origin is the middle of the sensor's marked face.
+  param lead = 8 mm in 4..10 mm "Sensor to board"
+  param long = 38 mm in 32..45 mm "Board length"
+  sketch chip_plan on xy { chip = rect(3 mm, 4.1 mm) }
+  chip = extrude(chip_plan, 1.6 mm)
+  sketch leg_plan on xy(0.6 mm) { legs = rect(lead, 3 mm, center: [0.5 mm + lead / 2, 0]) }
+  legs = extrude(leg_plan, 0.5 mm)
+  sketch riser_plan on xy(0.6 mm) { riser = rect(1 mm, 3 mm, center: [lead + 0.2 mm, 0]) }
+  riser = extrude(riser_plan, 3 mm)
+  sketch board_plan on xy(2.4 mm) { board = rect(long, 15 mm, center: [lead + long / 2, 0]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch trim_plan on xy(4 mm) { trimmer = rect(6.8 mm, 9.5 mm, center: [lead + 9 mm, 0]) + rect(5 mm, 5 mm, center: [lead + 20 mm, 0]) }
+  trimmer = extrude(trim_plan, 7 mm)
+  sketch pin_plan on xy(4 mm) { header = rect(6 mm, 10.2 mm, center: [lead + long - 3 mm, 0]) }
+  header = extrude(pin_plan, 2.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

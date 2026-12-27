@@ -1,0 +1,61 @@
+partdown 3
+part "Clock face" {
+  material "PLA"
+  color "#f1e4c9"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "face")
+  or made by print(process: "SLS"), material "PA12"
+  param depth = 103 mm in 96..115 mm "Case depth without the back"
+  param pitch = 71.5 mm in 71..72 mm "Digit spacing"
+  param seam = 79 mm in 78..80 mm "Height of the flap seam"
+  param win_w = 45 mm in 44..45.4 mm "Window width"
+  param win_top = 32.2 mm in 31.8..33 mm "Window above the seam"
+  param win_low = 35 mm in 34..36 mm "Window below the seam"
+  param rim = 1.8 mm in 1.2..3 mm "Window frame"
+  param inlay = 0.6 mm in 0.4..1 mm "Colour depth"
+  sketch face_plan on xz(-8 mm) {
+    windows = rect(win_w, win_top + win_low, center: [-pitch, seam + (win_top - win_low) / 2]) + rect(win_w, win_top + win_low, center: [0 mm, seam + (win_top - win_low) / 2]) + rect(win_w, win_top + win_low, center: [pitch, seam + (win_top - win_low) / 2])
+    outline = rect(235.6 mm, 115.6 mm, center: [0, 80 mm], corner: 40.8 mm) - windows
+  }
+  face_plate = extrude(face_plan, 3 mm)
+  // why: a flap that hangs a little forward would catch on a square sill, so the sill slopes back and guides it in.
+  sketch sill_plan on yz(pitch + win_w / 2) { slope = polygon([[5.4 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low - 4.6 mm]]) }
+  sill = cut(sill_plan, depth: win_w)
+  sketch sill_plan_2 on yz(win_w / 2) { slope = polygon([[5.4 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low - 4.6 mm]]) }
+  sill_2 = cut(sill_plan_2, depth: win_w)
+  sketch sill_plan_3 on yz(-pitch + win_w / 2) { slope = polygon([[5.4 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low + 0.01 mm], [8.1 mm, seam - win_low - 4.6 mm]]) }
+  sill_3 = cut(sill_plan_3, depth: win_w)
+  // why: a tilted flap could catch a square side edge, so the back of each side edge is bevelled.
+  sketch side_plan on xy(seam + win_top) {
+    bevel = polygon([[win_w / 2 - 0.01 mm, 6.5 mm], [win_w / 2 - 0.01 mm, 8.1 mm], [win_w / 2 + 1.6 mm, 8.1 mm]])
+    pair = bevel + mirror(bevel, across: y)
+    outline = pair + move(pair, by: [pitch, 0]) + move(pair, by: [-pitch, 0])
+  }
+  side_bevels = cut(side_plan, depth: win_top + win_low)
+  // why: frames, ring and words are set flush into the face and print with it. Loose 1 mm strips would snap.
+  sketch trim_plan on xz(-5 mm) {
+    frame_0 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [-pitch, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [-pitch, seam + (win_top - win_low) / 2])
+    frame_1 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [0 mm, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [0 mm, seam + (win_top - win_low) / 2])
+    frame_2 = rect(win_w + 2 * rim, win_top + win_low + 2 * rim, center: [pitch, seam + (win_top - win_low) / 2], corner: 3 mm) - rect(win_w, win_top + win_low, center: [pitch, seam + (win_top - win_low) / 2])
+    ring_line = rect(233 mm, 113 mm, center: [0, 80 mm], corner: 39.5 mm) - rect(230 mm, 110 mm, center: [0, 80 mm], corner: 38 mm)
+    outline = frame_0 + frame_1 + frame_2 + ring_line
+  }
+  trim_pocket = cut(trim_plan, depth: inlay)
+  sketch word_plan on xz(-5 mm) { outline = text("books read this year", height: 7.5 mm, font: sans, at: [0, 31.5 mm], align: center) }
+  word_pocket = cut(word_plan, depth: inlay)
+  // Bosses for four case screws and two screws per digit.
+  let boss_at = [[-36 mm, 133 mm], [36 mm, 133 mm], [-36 mm, 27 mm], [36 mm, 27 mm], [-pitch - 20 mm, seam + 46.7 mm], [-pitch + 2 mm, seam + 46.7 mm], [-20 mm, seam + 46.7 mm], [2 mm, seam + 46.7 mm], [pitch - 20 mm, seam + 46.7 mm], [pitch + 2 mm, seam + 46.7 mm]]
+  sketch boss_plan on xz(-7 mm) { bosses = repeat(circle(d: 8 mm), at: boss_at) }
+  bosses = extrude(boss_plan, 5.2 mm, down: true)
+  // why: the digits lift 1.6 mm off their pegs to come out, so the bosses above them are cut flat underneath.
+  sketch lift_plan on xz(-8 mm) { lift_room = rect(228 mm, 4 mm, center: [0, seam + 42.3 mm]) }
+  lift_room = cut(lift_plan, depth: 5 mm)
+  sketch pilot_far on xz(-6.4 mm) { pilots = repeat(circle(d: 2.6 mm), at: boss_at) }
+  pilots = cut(pilot_far, depth: 5.8 mm)
+  // Each digit stands on a shelf, and its floor drops over the peg.
+  sketch shelf_plan on yz(-13 mm) { shelf = polygon([[7 mm, seam - 53.2 mm], [16.7 mm, seam - 53.2 mm], [16.7 mm, seam - 48.6 mm], [14.7 mm, seam - 48.6 mm], [13.9 mm, seam - 50.2 mm], [7 mm, seam - 50.2 mm]]) }
+  shelf = extrude(shelf_plan, 26 mm)
+  side_shelves = repeat(shelf, count: 2, by: [pitch, 0, 0])
+  other_shelf = repeat(shelf, at: [[0, 0, 0], [-pitch, 0, 0]])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 5 mm, 80 mm], z: [0, -1, 0], x: [0.7071, 0, 0.7071])
+}

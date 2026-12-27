@@ -1,0 +1,6 @@
+partdown 3
+assembly "Flap book" {
+  use card = part("flap_book_card.part")
+  use ink = part("flap_book_ink.part")
+  joint ink_joint = fixed(card.seat, ink.seat, same_way: true)
+}

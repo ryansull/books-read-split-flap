@@ -1,0 +1,864 @@
+{
+ "title": "Try it",
+ "about": "Finish a book, then tug the cable",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "desk",
+ "design": {
+  "flexible": [
+   "digit_1",
+   "digit_2",
+   "digit_3"
+  ]
+ },
+ "joints": {
+  "digit_1.turn": {
+   "friction": "0.05 N·m"
+  },
+  "digit_1.hinge_0": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_1": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_2": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_3": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_4": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_5": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_6": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_7": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_8": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_9": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_10": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_11": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_12": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_13": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_14": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_15": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_16": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_17": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_18": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_19": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_20": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_21": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_22": {
+   "friction": "0.003 N·m"
+  },
+  "digit_1.hinge_23": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.turn": {
+   "friction": "0.05 N·m"
+  },
+  "digit_2.hinge_0": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_1": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_2": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_3": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_4": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_5": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_6": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_7": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_8": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_9": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_10": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_11": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_12": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_13": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_14": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_15": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_16": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_17": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_18": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_19": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_20": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_21": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_22": {
+   "friction": "0.003 N·m"
+  },
+  "digit_2.hinge_23": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.turn": {
+   "friction": "0.05 N·m",
+   "sound": "motor"
+  },
+  "digit_3.hinge_0": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_1": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_2": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_3": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_4": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_5": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_6": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_7": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_8": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_9": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_10": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_11": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_12": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_13": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_14": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_15": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_16": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_17": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_18": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_19": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_20": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_21": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_22": {
+   "friction": "0.003 N·m"
+  },
+  "digit_3.hinge_23": {
+   "friction": "0.003 N·m"
+  }
+ },
+ "props": {
+  "stack_1": {
+   "model": "book",
+   "size": [
+    "150 mm",
+    "215 mm",
+    "30 mm"
+   ],
+   "at": [
+    "250 mm",
+    "70 mm",
+    0
+   ],
+   "color": "#7b3f35",
+   "mass": "420 g"
+  },
+  "stack_2": {
+   "model": "book",
+   "size": [
+    "140 mm",
+    "205 mm",
+    "24 mm"
+   ],
+   "at": [
+    "252 mm",
+    "68 mm",
+    "30.5 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "6 deg"
+   ],
+   "color": "#d8b45a",
+   "mass": "330 g"
+  },
+  "next_up": {
+   "model": "book",
+   "size": [
+    "135 mm",
+    "195 mm",
+    "20 mm"
+   ],
+   "at": [
+    "264 mm",
+    "-215 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-6 deg"
+   ],
+   "color": "#6d7f4a",
+   "mass": "280 g"
+  },
+  "finished": {
+   "model": "book",
+   "size": [
+    "135 mm",
+    "200 mm",
+    "22 mm"
+   ],
+   "at": [
+    "262 mm",
+    "-215 mm",
+    "20.5 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "10 deg"
+   ],
+   "color": "#2f5f73",
+   "mass": "300 g"
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-215 mm",
+    "20 mm",
+    0
+   ]
+  }
+ },
+ "grips": {
+  "finished": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-90 mm",
+    "11 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "next_up": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-90 mm",
+    "11 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "14 deg",
+   "9 deg"
+  ],
+  "at": [
+   "40 mm",
+   "20 mm",
+   "75 mm"
+  ],
+  "span": "560 mm"
+ },
+ "scenes": [
+  {
+   "title": "Finish a book",
+   "duration": "8 s",
+   "expect": [
+    "finished on stack_2",
+    "next_up on finished",
+    "joint of digit_3.turn over 149 deg",
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "carry": "finished",
+     "to": [
+      "250 mm",
+      "66 mm",
+      "56 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-4 deg"
+     ],
+     "button": "Finish a book"
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.45 s",
+     "drive": "digit_3.turn",
+     "to": "135 deg",
+     "most": "0.5 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_0",
+     "to": "29.7 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_1",
+     "to": "30.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_2",
+     "to": "35.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_3",
+     "to": "40.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_4",
+     "to": "45.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_5",
+     "to": "48.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_6",
+     "to": "49.4 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_7",
+     "to": "48.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.55 s",
+     "for": "0.22 s",
+     "drive": "digit_3.hinge_8",
+     "to": "46.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_9",
+     "to": "-133.0 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_10",
+     "to": "227.2 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_11",
+     "to": "192.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_12",
+     "to": "192.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_13",
+     "to": "153.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_14",
+     "to": "153.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_15",
+     "to": "147.2 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_16",
+     "to": "114.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_17",
+     "to": "114.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_18",
+     "to": "92.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_19",
+     "to": "80.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_20",
+     "to": "65.8 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_21",
+     "to": "48.5 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_22",
+     "to": "36.7 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.30 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_23",
+     "to": "32.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "4 s",
+     "for": "1.6 s",
+     "carry": "next_up",
+     "to": [
+      "250 mm",
+      "66 mm",
+      "79 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "3 deg"
+     ],
+     "button": "Finish another"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.45 s",
+     "drive": "digit_3.turn",
+     "to": "150 deg",
+     "most": "0.5 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_0",
+     "to": "17.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_1",
+     "to": "14.7 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_2",
+     "to": "15.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_3",
+     "to": "20.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_4",
+     "to": "25.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_5",
+     "to": "30.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_6",
+     "to": "33.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_7",
+     "to": "34.4 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_8",
+     "to": "33.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.05 s",
+     "for": "0.22 s",
+     "drive": "digit_3.hinge_9",
+     "to": "31.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_10",
+     "to": "212.0 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_11",
+     "to": "212.2 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_12",
+     "to": "177.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_13",
+     "to": "177.3 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_14",
+     "to": "138.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_15",
+     "to": "138.6 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_16",
+     "to": "132.2 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_17",
+     "to": "99.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_18",
+     "to": "99.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_19",
+     "to": "77.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_20",
+     "to": "65.1 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_21",
+     "to": "50.8 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_22",
+     "to": "33.5 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.45 s",
+     "drive": "digit_3.hinge_23",
+     "to": "21.7 deg",
+     "most": "0.02 N·m",
+     "hold": "999 s"
+    }
+   ]
+  },
+  {
+   "title": "Tug the cable",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright",
+    "travel of design under 5 mm"
+   ],
+   "camera": {
+    "from": [
+     "150 deg",
+     "14 deg"
+    ],
+    "at": [
+     0,
+     "60 mm",
+     "65 mm"
+    ],
+    "span": "560 mm"
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.8 s",
+     "push": [
+      "design",
+      "clamp.x",
+      "clamp.ymax",
+      "clamp.z"
+     ],
+     "force": [
+      0,
+      "6 N",
+      0
+     ],
+     "ramp": "0.2 s",
+     "button": "Tug the cable, 6 N"
+    }
+   ]
+  }
+ ]
+}

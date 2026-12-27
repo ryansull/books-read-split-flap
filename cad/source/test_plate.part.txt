@@ -1,0 +1,28 @@
+partdown 3
+part "Fit test: motor and sensor wall" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // A piece of the digit frame's wall: motor holes, sensor pocket, tie slots and three pilot holes to try a screw in.
+  param sensor_wall = 1.8 mm in 1..2.4 mm "Wall between sensor and magnet"
+  sketch plate_plan on yz(-25.9 mm) { plate = rect(66 mm, 64 mm, center: [15 mm, 9 mm], corner: 2 mm) }
+  plate = extrude(plate_plan, 4 mm)
+  sketch shaft_plan on yz(-21.9 mm) { shaft_round = circle(d: 9.8 mm) }
+  shaft_hole = cut(shaft_plan)
+  motor_screws = hole(plate.end, at: [[19.18 mm, -1.53 mm], [-13.70 mm, -13.50 mm]], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: 2.2 mm)
+  sketch sensor_plan on yz(-21.9 mm - sensor_wall) { sensor_box = move(turn(rect(13.5 mm, 5.6 mm, center: [3.1 mm, 0], corner: 0.8 mm), 33 deg), by: [0, 10 mm]) }
+  sensor_pocket = cut(sensor_plan, depth: 6 mm)
+  sketch tie_plan on yz(-21.9 mm) {
+    pair = rect(3.4 mm, 2 mm, center: [13 mm, 9.2 mm]) + rect(3.4 mm, 2 mm, center: [13 mm, -9.2 mm])
+    outline = move(turn(pair + move(pair, by: [10 mm, 0]) + move(pair, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
+  }
+  tie_slots = cut(tie_plan)
+  sketch block_plan on yz(-22 mm) { block = rect(30 mm, 8 mm, center: [30 mm, -18 mm]) }
+  block = extrude(block_plan, 5 mm)
+  pilot_25 = hole(block.end, at: [20 mm, -18 mm], d: 2.5 mm, depth: 7 mm)
+  pilot_26 = hole(block.end, at: [30 mm, -18 mm], d: 2.6 mm, depth: 7 mm)
+  pilot_27 = hole(block.end, at: [40 mm, -18 mm], d: 2.7 mm, depth: 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-25.9 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

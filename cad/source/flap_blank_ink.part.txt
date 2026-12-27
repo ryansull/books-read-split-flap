@@ -1,0 +1,28 @@
+partdown 3
+part "Flap blank, cream" {
+  material "PLA"
+  color "#fbf1dc"
+  made by print(walls: 2, infill: 100, multicolor: true, piece: "flap_blank")
+  or made by print(process: "SLS"), material "PA12"
+  param card_w = 41.6 mm in 40..42 mm "Flap width"
+  param reach = 31.6 mm in 30..32 mm "Hinge to tip"
+  param edge = 1.43 mm in 1.2..1.8 mm "Hinge to seam edge"
+  param thick = 1 mm in 0.8..1.2 mm "Flap thickness"
+  param skin = 0.4 mm in 0.2..0.6 mm "Colour depth on each face"
+  // why: a shorter notch lets the wide part jam on the drum ends just before the flap drops.
+  param notch = 10.2 mm in 10..11 mm "Notch height above the hinge"
+  param neck_w = 37 mm in 36..37.4 mm "Width between the drum ends"
+  let seam = 1.93 mm
+  sketch core_plan on xy(skin) {
+    core = rect(neck_w - 2 mm, reach + edge - 2 mm, center: [0, (reach - edge) / 2], corner: 2 mm) + rect(card_w - 2 mm, reach - notch - 2 mm, center: [0, (reach + notch) / 2], corner: 2 mm)
+  }
+  core = extrude(core_plan, thick - 2 * skin)
+  // Lower half of "0", on the back, read once the flap has fallen.
+  sketch back_ink on xy {
+    ink = text("0", height: 48 mm, font: sans, at: [0, -24 mm], align: center)
+    outline = move(mirror(ink, across: x), by: [0, -seam]) & rect(36 mm, reach + edge, center: [0, (reach - edge) / 2])
+  }
+  back_digit = extrude(back_ink, skin)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, thick / 2], z: [1, 0, 0], x: [0, 1, 0])
+}

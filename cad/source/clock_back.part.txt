@@ -1,0 +1,78 @@
+partdown 3
+part "Clock back" {
+  material "PLA"
+  color "#2ba39b"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param depth = 103 mm in 96..115 mm "Case depth without the back"
+  param pitch = 71.5 mm in 71..72 mm "Digit spacing"
+  param seam = 79 mm in 78..80 mm "Height of the flap seam"
+  sketch plate_plan on xz(-depth - 3 mm) { plate = rect(244 mm, 124 mm, center: [0, 80 mm], corner: 45 mm) }
+  back_plate = extrude(plate_plan, 3 mm)
+  soft_edge = chamfer(edges(back_plate.start, back_plate.sides), 0.8 mm)
+  screws = hole(back_plate.start, at: [[-109.5 mm, depth, 115.75 mm], [109.5 mm, depth, 115.75 mm], [-109.5 mm, depth, 44.25 mm], [109.5 mm, depth, 44.25 mm]], d: 3.4 mm)
+  // rough: corner posts for each motor driver board. A 35 x 32 mm board sits inside them, and a 40.5 x 20.3 mm one lies between them.
+  sketch board_plan on xz(-depth - 0.5 mm) {
+    outline = (rect(39.8 mm, 36.8 mm, center: [-71.5 mm, 66 mm]) - rect(35.8 mm, 32.8 mm, center: [-71.5 mm, 66 mm]) - rect(26.799999999999997 mm, 38.8 mm, center: [-71.5 mm, 66 mm]) - rect(41.8 mm, 20.999999999999996 mm, center: [-71.5 mm, 66 mm])) + (rect(39.8 mm, 36.8 mm, center: [0 mm, 66 mm]) - rect(35.8 mm, 32.8 mm, center: [0 mm, 66 mm]) - rect(26.799999999999997 mm, 38.8 mm, center: [0 mm, 66 mm]) - rect(41.8 mm, 20.999999999999996 mm, center: [0 mm, 66 mm])) + (rect(39.8 mm, 36.8 mm, center: [71.5 mm, 66 mm]) - rect(35.8 mm, 32.8 mm, center: [71.5 mm, 66 mm]) - rect(26.799999999999997 mm, 38.8 mm, center: [71.5 mm, 66 mm]) - rect(41.8 mm, 20.999999999999996 mm, center: [71.5 mm, 66 mm])) + (rect(22.6 mm, 28.1 mm, center: [-11.5 mm, 112 mm]) - rect(18.6 mm, 24.1 mm, center: [-11.5 mm, 112 mm]) - rect(13.600000000000001 mm, 30.1 mm, center: [-11.5 mm, 112 mm]) - rect(24.6 mm, 18.1 mm, center: [-11.5 mm, 112 mm]))
+  }
+  board_posts = extrude(board_plan, 8.5 mm)
+  sketch seat_plan on xz(-depth - 0.5 mm) {
+    outline = rect(4 mm, 4 mm, center: [-87.90 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [-87.90 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [-55.10 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [-55.10 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [-89.00 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [-89.00 mm, 73.50 mm]) + rect(4 mm, 4 mm, center: [-54.00 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [-54.00 mm, 73.50 mm]) + rect(4 mm, 4 mm, center: [-16.40 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [-16.40 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [16.40 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [16.40 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [-17.50 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [-17.50 mm, 73.50 mm]) + rect(4 mm, 4 mm, center: [17.50 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [17.50 mm, 73.50 mm]) + rect(4 mm, 4 mm, center: [55.10 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [55.10 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [87.90 mm, 51.10 mm]) + rect(4 mm, 4 mm, center: [87.90 mm, 80.90 mm]) + rect(4 mm, 4 mm, center: [54.00 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [54.00 mm, 73.50 mm]) + rect(4 mm, 4 mm, center: [89.00 mm, 58.50 mm]) + rect(4 mm, 4 mm, center: [89.00 mm, 73.50 mm]) + rect(2.5 mm, 2.5 mm, center: [-20.05 mm, 100.70 mm]) + rect(2.5 mm, 2.5 mm, center: [-20.05 mm, 123.30 mm]) + rect(2.5 mm, 2.5 mm, center: [-2.95 mm, 100.70 mm]) + rect(2.5 mm, 2.5 mm, center: [-2.95 mm, 123.30 mm])
+  }
+  board_seats = extrude(seat_plan, 4.5 mm)
+  // Pockets for the four lever connectors. Their wire side faces down, with 20 mm of straight run below.
+  sketch lever_plan on xz(-depth - 0.5 mm) {
+    outline = (rect(31.5 mm, 25.5 mm, center: [-80 mm, 114.5 mm]) - rect(27.5 mm, 21.5 mm, center: [-80 mm, 114.5 mm]) - rect(18.5 mm, 27.5 mm, center: [-80 mm, 114.5 mm]) - rect(33.5 mm, 11.5 mm, center: [-80 mm, 114.5 mm])) + (rect(31.5 mm, 25.5 mm, center: [-50.5 mm, 114.5 mm]) - rect(27.5 mm, 21.5 mm, center: [-50.5 mm, 114.5 mm]) - rect(18.5 mm, 27.5 mm, center: [-50.5 mm, 114.5 mm]) - rect(33.5 mm, 11.5 mm, center: [-50.5 mm, 114.5 mm])) + (rect(31.5 mm, 25.5 mm, center: [18.5 mm, 114.5 mm]) - rect(27.5 mm, 21.5 mm, center: [18.5 mm, 114.5 mm]) - rect(18.5 mm, 27.5 mm, center: [18.5 mm, 114.5 mm]) - rect(33.5 mm, 11.5 mm, center: [18.5 mm, 114.5 mm])) + (rect(31.5 mm, 25.5 mm, center: [72 mm, 114.5 mm]) - rect(27.5 mm, 21.5 mm, center: [72 mm, 114.5 mm]) - rect(18.5 mm, 27.5 mm, center: [72 mm, 114.5 mm]) - rect(33.5 mm, 11.5 mm, center: [72 mm, 114.5 mm]))
+  }
+  lever_posts = extrude(lever_plan, 7.5 mm)
+  // Zip ties pass through these slots and lie in channels on the outside.
+  sketch tie_plan on xz(-depth) { outline = rect(2 mm, 3.6 mm, center: [-93.0 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [-50.0 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [-21.5 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [21.5 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [50.0 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [93.0 mm, 66 mm]) + rect(2 mm, 3.6 mm, center: [-97 mm, 116.5 mm]) + rect(2 mm, 3.6 mm, center: [-33.5 mm, 112.5 mm]) + rect(2 mm, 3.6 mm, center: [1.5 mm, 120.5 mm]) + rect(2 mm, 3.6 mm, center: [35.5 mm, 120.5 mm]) + rect(2 mm, 3.6 mm, center: [55 mm, 120.5 mm]) + rect(2 mm, 3.6 mm, center: [89 mm, 120.5 mm]) + rect(3.6 mm, 2 mm, center: [-11.5 mm, 96.5 mm]) + rect(3.6 mm, 2 mm, center: [-11.5 mm, 127.5 mm]) + rect(2.2 mm, 8 mm, center: [-65.25 mm, 114.5 mm]) }
+  tie_slots = cut(tie_plan)
+  sketch channel_in on xz(-depth - 1.6 mm) { outline = rect(45 mm, 3.6 mm, center: [-71.5 mm, 66 mm]) + rect(45 mm, 3.6 mm, center: [0 mm, 66 mm]) + rect(45 mm, 3.6 mm, center: [71.5 mm, 66 mm]) + rect(36 mm, 3.6 mm, center: [-80 mm, 116.5 mm]) + rect(36 mm, 3.6 mm, center: [-50.5 mm, 112.5 mm]) + rect(36 mm, 3.6 mm, center: [18.5 mm, 120.5 mm]) + rect(36 mm, 3.6 mm, center: [72 mm, 120.5 mm]) + rect(3.6 mm, 33 mm, center: [-11.5 mm, 112 mm]) }
+  channels = cut(channel_in, depth: 1.4 mm)
+  // Hooks for the spare length of the jumper wires.
+  sketch hook_plan on xy(56 mm) {
+    hook = polygon([[-9 mm, depth + 0.5 mm], [-6 mm, depth + 0.5 mm], [-6 mm, depth - 12 mm], [-3.5 mm, depth - 14.5 mm], [-3.5 mm, depth - 16 mm], [-9 mm, depth - 16 mm]])
+    both_hooks = hook + mirror(hook, across: y)
+    outline = move(both_hooks, by: [-33 mm, 0]) + move(both_hooks, by: [33 mm, 0])
+  }
+  hooks = extrude(hook_plan, 8 mm)
+  // The power lead comes in through the round hole and turns up under the clamp.
+  sketch lead_plan on xz(-depth) { lead_hole = circle(d: 8 mm, center: [46 mm, 30 mm]) }
+  lead_hole = cut(lead_plan)
+  sketch block_plan on xz(-depth - 0.5 mm) { block = rect(24 mm, 9 mm, center: [46 mm, 42 mm]) + rect(9 mm, 9.2 mm, center: [46 mm, 50.9 mm]) }
+  clamp_block = extrude(block_plan, 6.5 mm)
+  // why: a V holds any round lead from 3 to 5 mm. The deeper stretches leave ridges that bite into it.
+  sketch lead_groove on xy(55.6 mm) { vee = polygon([[46 mm - 2.324 mm, depth - 6 mm - 0.1 mm], [46 mm + 2.324 mm, depth - 6 mm - 0.1 mm], [46 mm, depth - 6 mm + 1.85 mm]]) }
+  clamp_groove = cut(lead_groove, depth: 18.2 mm)
+  sketch bite_plan on xy(41 mm) { vee = polygon([[46 mm - 2.801 mm, depth - 6 mm - 0.1 mm], [46 mm + 2.801 mm, depth - 6 mm - 0.1 mm], [46 mm, depth - 6 mm + 2.25 mm]]) }
+  bites = cut(bite_plan, depth: 2 mm)
+  more_bites = repeat(bites, at: [[0, 0, 0], [0, 0, 4 mm]])
+  // A zip tie goes round the lead and through this tunnel, as a second stop.
+  sketch tunnel_plan on yz(52.1 mm) { tunnel = rect(2 mm, 3.8 mm, center: [depth - 1.4 mm, 51 mm]) }
+  tie_tunnel = cut(tunnel_plan, depth: 12.2 mm)
+  sketch clamp_back on xz(-depth + 6.1 mm) { holes = circle(d: 2.6 mm, center: [38 mm, 42 mm]) + circle(d: 2.6 mm, center: [54 mm, 42 mm]) }
+  clamp_pilots = cut(clamp_back, depth: 8.1 mm)
+  // Slots along the bottom and top let the air through.
+  sketch vent_plan on xz(-depth) { outline = repeat(slot(from: [0, 40 mm], to: [0, 45 mm], width: 3 mm), at: row(from: [-88 mm, 0], to: [8 mm, 0], count: 13)) + repeat(slot(from: [-4 mm, 136 mm], to: [4 mm, 136 mm], width: 3 mm), at: [[-70 mm, 0], [-56 mm, 0], [-22 mm, 0], [-8 mm, 0], [8 mm, 0], [22 mm, 0], [56 mm, 0], [70 mm, 0]]) }
+  vents = cut(vent_plan)
+  sketch label_plan on xz(-depth) {
+    label_0 = text("DIGIT 1", height: 4 mm, font: bold, at: [-71.5 mm, 86.5 mm], align: center)
+    label_1 = text("DIGIT 2", height: 4 mm, font: bold, at: [0 mm, 86.5 mm], align: center)
+    label_2 = text("DIGIT 3", height: 4 mm, font: bold, at: [71.5 mm, 86.5 mm], align: center)
+    label_3 = text("3.3V", height: 4 mm, font: bold, at: [-80 mm, 128.2 mm], align: center)
+    label_4 = text("GND", height: 4 mm, font: bold, at: [-50.5 mm, 128.2 mm], align: center)
+    label_5 = text("5V", height: 4 mm, font: bold, at: [18.5 mm, 128.2 mm], align: center)
+    label_6 = text("GND", height: 4 mm, font: bold, at: [72 mm, 128.2 mm], align: center)
+    label_7 = text("ESP32", height: 4 mm, font: bold, at: [-11.5 mm, 128.8 mm], align: center)
+    label_8 = text("No USB while 5 V is on", height: 3.6 mm, font: bold, at: [-46 mm, 33.2 mm], align: center)
+    outline = label_0 + label_1 + label_2 + label_3 + label_4 + label_5 + label_6 + label_7 + label_8
+  }
+  labels = cut(label_plan, depth: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back_heads_1 = place(origin: [-109.5 mm, depth + 3 mm, 115.75 mm], z: [0, 1, 0])
+  frame back_heads_2 = place(origin: [109.5 mm, depth + 3 mm, 115.75 mm], z: [0, 1, 0])
+  frame back_heads_3 = place(origin: [-109.5 mm, depth + 3 mm, 44.25 mm], z: [0, 1, 0])
+  frame back_heads_4 = place(origin: [109.5 mm, depth + 3 mm, 44.25 mm], z: [0, 1, 0])
+  frame print_bed = place(origin: [0, depth + 3 mm, 80 mm], z: [0, 1, 0], x: [0.7071, 0, 0.7071])
+}

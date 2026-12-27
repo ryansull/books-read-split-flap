@@ -1,0 +1,15 @@
+partdown 3
+part "Motor driver ULN2003" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d6b45"
+  bought
+  designation "ULN2003 driver board"
+  // rough: a common 35 x 32 mm board. Others are larger.
+  sketch board_plan on xy { board = rect(35 mm, 32 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch parts_plan on xy(1.6 mm) { chips = rect(20 mm, 7 mm, center: [0, 1 mm]) + rect(12 mm, 6 mm, center: [0, 11 mm]) }
+  chips = extrude(parts_plan, 7 mm)
+  sketch pin_plan on xy(1.6 mm) { pins = rect(10 mm, 2.5 mm, center: [-8 mm, -12 mm]) + rect(10 mm, 2.5 mm, center: [8 mm, -12 mm]) }
+  pins = extrude(pin_plan, 8.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

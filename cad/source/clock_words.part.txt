@@ -1,0 +1,11 @@
+partdown 3
+part "Lettering" {
+  material "PLA"
+  color "#1b7f7a"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "face")
+  or made by print(process: "SLS"), material "PA12"
+  param inlay = 0.6 mm in 0.4..1 mm "Colour depth"
+  sketch word_plan on xz(-5 mm) { outline = text("books read this year", height: 7.5 mm, font: sans, at: [0, 31.5 mm], align: center) }
+  words = extrude(word_plan, inlay, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

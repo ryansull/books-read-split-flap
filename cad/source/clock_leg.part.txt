@@ -1,0 +1,18 @@
+partdown 3
+part "Leg" {
+  material "PLA"
+  color "#6a4226"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param lean = 12 mm in 6..14 mm "Outward lean"
+  sketch foot_plan on xy { foot = circle(d: 9 mm, center: [lean, 0]) }
+  sketch top_plan on xy(18 mm) { crown = circle(d: 16 mm) }
+  leg = loft([foot_plan, top_plan])
+  // why: it prints standing on this wide flat top, so it can't fall over.
+  sketch socket_plan on xy(18 mm) { socket = rect(3.7 mm, 3.7 mm, center: [5 mm, 0]) }
+  socket = cut(socket_plan, depth: 2.3 mm)
+  sketch pilot_plan on xy(18 mm) { pilot = circle(d: 2.6 mm) }
+  pilot = cut(pilot_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 18 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

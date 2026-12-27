@@ -19,10 +19,14 @@ esp32:
   framework:
     type: esp-idf
 
+# Downloads the drum code from GitHub, so this file is all you need to copy.
+# Working in a copy of the repo? Use `type: local` and `path: components`.
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/ryansull/books-read-split-flap
+      ref: claude/festive-lovelace-s647mv
+      path: firmware/components
     components: [split_flap]
 
 # Logs go over USB, which leaves GPIO43 and 44 free.

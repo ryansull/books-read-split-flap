@@ -1,0 +1,11 @@
+partdown 3
+part "Motor shaft" {
+  material "1018 steel"
+  color "#8d9196"
+  bought
+  designation "Part of the 28BYJ-48 motor"
+  // Part of the motor. It is drawn apart because it turns with the drum.
+  sketch shaft_plan on yz(-25.9 mm) { shaft = circle(d: 5 mm) & rect(3 mm, 8 mm) }
+  shaft = extrude(shaft_plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

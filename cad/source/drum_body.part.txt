@@ -1,0 +1,78 @@
+partdown 3
+part "Drum" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param pin_ring = 14.8 mm in 14..15.5 mm "Hinge circle radius"
+  // why: flaps jam against each other when the hinge play drops below about 0.3 mm a side.
+  param hole_d = 2.9 mm in 2.7..3.1 mm "Flap pin hole"
+  param rim_r = 17.1 mm in 17..17.3 mm "Drum end radius"
+  param shaft_d = 5.2 mm in 5..5.5 mm "Motor shaft hole"
+  param shaft_flat = 3.15 mm in 2.9..3.4 mm "Across the shaft flats"
+  param magnet_d = 4.2 mm in 4..5.2 mm "Magnet pocket"
+  // The end disc carries the left pin of all 24 flaps.
+  sketch disc_plan on yz(-20.9 mm) { disc = circle(r: rim_r) }
+  disc = extrude(disc_plan, 2 mm)
+  sketch base_plan on yz(-19 mm) { base = circle(r: 12 mm) }
+  base = extrude(base_plan, 1.5 mm)
+  sketch core_plan on yz(-18 mm) { core = circle(r: 12 mm) - circle(r: 10 mm) }
+  core = extrude(core_plan, 36.9 mm)
+  // why: a thick closed collar round the shaft, because a slit one could split.
+  sketch hub_plan on yz(-18 mm) { hub = circle(r: 6 mm) }
+  hub = extrude(hub_plan, 3.2 mm)
+  sketch pin_plan on yz(-20.9 mm) { holes = spin(circle(d: hole_d, center: [-pin_ring * cos(7.5 deg), pin_ring * sin(7.5 deg)]), count: 24) }
+  pin_holes = cut(pin_plan)
+  sketch shaft_plan on yz(-20.9 mm) { bore = circle(d: shaft_d) & rect(shaft_flat, 8 mm) }
+  shaft_hole = cut(shaft_plan)
+  // why: the pocket opens toward the frame wall 1 mm away, so a magnet that comes unglued can't leave while the drum is fitted.
+  sketch magnet_plan on yz(-18.7 mm) { pocket = circle(d: magnet_d, center: [0, 10 mm]) }
+  magnet_pocket = cut(magnet_plan, depth: 2.2 mm)
+  // A small hole behind the magnet, to push it out and turn it over.
+  sketch push_plan on yz(-17 mm) { push = circle(d: 1.6 mm, center: [0, 9 mm]) }
+  push_hole = cut(push_plan, depth: 3 mm)
+  // N marks the magnet's north side, facing out. The notch in the rim marks the blank flap's hole.
+  sketch mark_plan on yz(-20.5 mm) {
+    letter = move(mirror(text("N", height: 4 mm, font: bold, at: [0, 0], align: center), across: y), by: [6.6 mm, 5.2 mm])
+    first = circle(d: 1.2 mm, center: [-17.2 mm * cos(7.5 deg), 17.2 mm * sin(7.5 deg)])
+    marks = letter + first
+  }
+  marks = cut(mark_plan, depth: 0.4 mm)
+  // why: the first layer squashes inward, so the entries on the bed side are bevelled.
+  shaft_entry = chamfer(edges(disc.start, shaft_hole), 0.4 mm)
+  magnet_entry = chamfer(edges(disc.start, magnet_pocket), 0.4 mm)
+  // Three windows catch the wheel's snap fingers.
+  sketch window_plan on yz(13.8 mm) { windows = spin(rect(6 mm, 4 mm, center: [0, -11 mm]), count: 3) }
+  snap_windows = cut(window_plan, depth: 3 mm)
+  // Three notches in the far end take the wheel's keys.
+  sketch key_plan on yz(18.9 mm) { slots = spin(rect(4 mm, 4 mm, center: [0, 11 mm]), count: 3) }
+  key_slots = cut(key_plan, depth: 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_0 = place(origin: [0, -pin_ring * cos(7.5 deg), pin_ring * sin(7.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_1 = place(origin: [0, -pin_ring * cos(22.5 deg), pin_ring * sin(22.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_2 = place(origin: [0, -pin_ring * cos(37.5 deg), pin_ring * sin(37.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_3 = place(origin: [0, -pin_ring * cos(52.5 deg), pin_ring * sin(52.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_4 = place(origin: [0, -pin_ring * cos(67.5 deg), pin_ring * sin(67.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_5 = place(origin: [0, -pin_ring * cos(82.5 deg), pin_ring * sin(82.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_6 = place(origin: [0, -pin_ring * cos(97.5 deg), pin_ring * sin(97.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_7 = place(origin: [0, -pin_ring * cos(112.5 deg), pin_ring * sin(112.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_8 = place(origin: [0, -pin_ring * cos(127.5 deg), pin_ring * sin(127.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_9 = place(origin: [0, -pin_ring * cos(142.5 deg), pin_ring * sin(142.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_10 = place(origin: [0, -pin_ring * cos(157.5 deg), pin_ring * sin(157.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_11 = place(origin: [0, -pin_ring * cos(172.5 deg), pin_ring * sin(172.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_12 = place(origin: [0, -pin_ring * cos(187.5 deg), pin_ring * sin(187.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_13 = place(origin: [0, -pin_ring * cos(202.5 deg), pin_ring * sin(202.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_14 = place(origin: [0, -pin_ring * cos(217.5 deg), pin_ring * sin(217.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_15 = place(origin: [0, -pin_ring * cos(232.5 deg), pin_ring * sin(232.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_16 = place(origin: [0, -pin_ring * cos(247.5 deg), pin_ring * sin(247.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_17 = place(origin: [0, -pin_ring * cos(262.5 deg), pin_ring * sin(262.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_18 = place(origin: [0, -pin_ring * cos(277.5 deg), pin_ring * sin(277.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_19 = place(origin: [0, -pin_ring * cos(292.5 deg), pin_ring * sin(292.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_20 = place(origin: [0, -pin_ring * cos(307.5 deg), pin_ring * sin(307.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_21 = place(origin: [0, -pin_ring * cos(322.5 deg), pin_ring * sin(322.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_22 = place(origin: [0, -pin_ring * cos(337.5 deg), pin_ring * sin(337.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_23 = place(origin: [0, -pin_ring * cos(352.5 deg), pin_ring * sin(352.5 deg)], z: [1, 0, 0], x: [0, 0, 1])
+  frame magnet = place(origin: [-20.8 mm, 0, 10 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [-20.9 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

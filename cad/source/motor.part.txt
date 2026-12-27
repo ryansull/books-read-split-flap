@@ -1,0 +1,18 @@
+partdown 3
+part "Stepper motor 28BYJ-48" {
+  material "1018 steel"
+  color "#b9bdc1"
+  bought
+  designation "28BYJ-48, 5 V, with ULN2003 driver board"
+  // rough: typical sizes, 28 x 19 mm with the shaft 8 mm off centre. The blue cap is where the wires leave.
+  sketch can_plan on xy { can = circle(d: 28 mm, center: [-8 mm, 0]) + rect(5 mm, 14.6 mm, center: [-22.5 mm, 0]) }
+  can = extrude(can_plan, 19 mm)
+  sketch ear_plan on xy { ears = slot(from: [-8 mm, -17.5 mm], to: [-8 mm, 17.5 mm], width: 7 mm) - circle(d: 4.2 mm, center: [-8 mm, 17.5 mm]) - circle(d: 4.2 mm, center: [-8 mm, -17.5 mm]) }
+  ears = extrude(ear_plan, 1 mm)
+  sketch boss_plan on xy { boss = circle(d: 9 mm) - circle(d: 5.1 mm) }
+  boss = extrude(boss_plan, 1.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = place(origin: [-8 mm, 17.5 mm, 1 mm], z: [0, 0, 1])
+  frame nuts_2 = place(origin: [-8 mm, -17.5 mm, 1 mm], z: [0, 0, 1])
+}

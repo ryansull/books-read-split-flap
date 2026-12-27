@@ -1,0 +1,20 @@
+partdown 3
+part "Fit test: shaft holes" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Three shaft holes to try on a motor, and an axle to spin a finished drum on.
+  sketch bar_plan on xy { bar = rect(48 mm, 16 mm, corner: 2 mm) }
+  bar = extrude(bar_plan, 5 mm)
+  sketch hole_plan on xy { holes = (circle(d: 5.2 mm, center: [-16 mm, 2 mm]) & rect(8 mm, 3.05 mm, center: [-16 mm, 2 mm])) + (circle(d: 5.2 mm, center: [-4 mm, 2 mm]) & rect(8 mm, 3.15 mm, center: [-4 mm, 2 mm])) + (circle(d: 5.2 mm, center: [8 mm, 2 mm]) & rect(8 mm, 3.25 mm, center: [8 mm, 2 mm])) }
+  holes = cut(hole_plan)
+  entries = chamfer(edges(bar.bottom, holes), 0.4 mm)
+  sketch axle_plan on xy(4.5 mm) { axle = circle(d: 5 mm, center: [19 mm, 0]) }
+  axle = extrude(axle_plan, 7 mm)
+  sketch label_plan on xy(5 mm) { labels = text("3.05", height: 2.6 mm, font: bold, at: [-16 mm, -6 mm], align: center) + text("3.15", height: 2.6 mm, font: bold, at: [-4 mm, -6 mm], align: center) + text("3.25", height: 2.6 mm, font: bold, at: [8 mm, -6 mm], align: center) }
+  labels = cut(label_plan, depth: 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spindle = place(origin: [19 mm, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

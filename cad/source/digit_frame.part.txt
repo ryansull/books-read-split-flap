@@ -1,0 +1,81 @@
+partdown 3
+part "Digit frame" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param front = -18.3 mm in -19..-18 mm "Front edge"
+  param back = 42 mm in 41..46 mm "Rear face"
+  param roof = 42.5 mm in 42..44 mm "Top face"
+  param floor_z = -50 mm in -51..-49 mm "Bottom face"
+  param motor_hole = 3.4 mm in 3.2..3.8 mm "Motor screw holes"
+  param pilot = 2.6 mm in 2.4..2.8 mm "Holes the M3 screws cut into"
+  // The left wall carries the motor and sensor outside, and the drum inside.
+  sketch plate_plan on yz(-25.9 mm) { plate = rect(back - front, roof - floor_z, center: [(front + back) / 2, (roof + floor_z) / 2]) }
+  plate = extrude(plate_plan, 4 mm)
+  // why: solid roof, back and floor keep loose wires away from the falling flaps. Only the front is open.
+  sketch wall_plan on yz(-22 mm) {
+    outer = rect(back - front, roof - floor_z, center: [(front + back) / 2, (roof + floor_z) / 2])
+    inner = rect(back - 2 mm - front + 10 mm, roof - floor_z - 4 mm, center: [(front - 10 mm + back - 2 mm) / 2, (roof + floor_z) / 2])
+    // The bar that holds back the top flap until its pin lets it fall.
+    bar = rect(2 mm, roof - 31.6 mm, center: [front + 1 mm, (roof + 31.6 mm) / 2])
+    outline = outer - inner + bar
+  }
+  walls = extrude(wall_plan, 44.9 mm)
+  sketch post_plan on yz(-22 mm) { posts = rect(8.5 mm, 8.5 mm, center: [back - 4.25 mm, roof - 4.25 mm]) + rect(8.5 mm, 8.5 mm, center: [back - 4.25 mm, floor_z + 4.25 mm]) }
+  posts = extrude(post_plan, 42.9 mm)
+  // A ridge on the roof screws to the clock face, and takes one lid screw.
+  sketch ridge_plan on yz(-25.9 mm) { ridge = rect(3 mm, 9.4 mm, center: [-12.8 mm, 46.2 mm]) }
+  ridge = extrude(ridge_plan, 46.8 mm)
+  sketch knob_plan on xy(41.5 mm) { knob = polygon([[20.9 mm, -12 mm], [20.9 mm, -7 mm], [13 mm, -7 mm], [8 mm, -12 mm]]) }
+  ridge_end = extrude(knob_plan, 9.4 mm)
+  sketch fix_plan_all on xz(15 mm) { holes = circle(d: motor_hole, center: [-20 mm, 46.7 mm]) + circle(d: motor_hole, center: [2 mm, 46.7 mm]) }
+  face_screws = cut(fix_plan_all, depth: 4 mm)
+  // why: these walls and slopes make two troughs on the roof, so a dropped screw can't roll off and the driver finds its hole.
+  sketch lane_wall_plan on yz(-25.9 mm) { lane_wall = polygon([[-12 mm, roof - 0.2 mm], [-12 mm, 47.5 mm], [back, 47.5 mm], [back, roof - 0.2 mm]]) }
+  lane_wall = extrude(lane_wall_plan, 2.2 mm)
+  sketch lane_plan on xz(-back) {
+    lane_1 = polygon([[-20.2 mm, roof - 0.2 mm], [-15.8 mm, 46.5 mm], [-14.6 mm, 46.5 mm], [-14.6 mm, roof - 0.2 mm]])
+    lane_2 = polygon([[-6.8 mm, roof - 0.2 mm], [-2.8 mm, 46.5 mm], [-1.6 mm, 46.5 mm], [-1.6 mm, roof - 0.2 mm]])
+    lane_3 = polygon([[2.4 mm, roof - 0.2 mm], [6.6 mm, 46.5 mm], [7.8 mm, 46.5 mm], [7.8 mm, roof - 0.2 mm]])
+    lanes = lane_1 + lane_2 + lane_3
+  }
+  lanes = extrude(lane_plan, back + 11.5 mm)
+  // Room for the lid's two rear pads.
+  sketch step_plan on yz(23.5 mm) { steps = rect(9 mm, 9 mm, center: [back - 4 mm, roof - 4 mm]) + rect(9 mm, 9 mm, center: [back - 4 mm, floor_z + 4 mm]) }
+  steps = cut(step_plan, depth: 2.6 mm)
+  lid_pilots = hole(posts.end.near([20.9 mm, 38 mm, 38 mm]), at: [[20.9 mm, back - 4 mm, roof - 4.2 mm], [20.9 mm, back - 4 mm, floor_z + 4.3 mm]], d: pilot, depth: 9 mm)
+  ridge_pilot = hole(ridge.end, at: [-10.6 mm, 46.7 mm], d: pilot, depth: 9 mm)
+  // The floor drops over a peg on the clock face.
+  sketch peg_plan on xy(-47.5 mm) { peg_slot = rect(27 mm, 3.8 mm, center: [0, -11.25 mm]) }
+  peg_slot = cut(peg_plan, depth: 3 mm)
+  // why: this ring stops the drum being pushed onto the motor too far, and keeps it off the wall.
+  sketch stop_plan on yz(-22 mm) { stop = circle(r: 7 mm) }
+  stop_ring = extrude(stop_plan, 0.9 mm)
+  sketch shaft_plan on yz(-21 mm) { hole_round_shaft = circle(d: 9.8 mm) }
+  shaft_hole = cut(shaft_plan, depth: 6 mm)
+  // The two motor screws go in from inside, with their heads below the surface and a nut behind each motor ear.
+  motor_screws = hole(plate.end.near([-21.9 mm, 19.18 mm, -1.53 mm]), at: [[-21.9 mm, 19.18 mm, -1.53 mm], [-21.9 mm, -13.70 mm, -13.50 mm]], d: motor_hole, counterbore_d: 6.6 mm, counterbore_depth: 2.2 mm)
+  // why: the pocket's floor sets the magnet gap at about 2.9 mm. Add paper behind the sensor's face to widen it, up to 4 mm.
+  // rough: KY-024 boards differ. The 33 deg slope clears the motor for boards that start 5 mm or more from the sensor.
+  param sensor_wall = 1.8 mm in 1..2.4 mm "Wall between sensor and magnet"
+  sketch sensor_seat on yz(-21.9 mm - sensor_wall) { sensor_box = move(turn(rect(13.5 mm, 5.6 mm, center: [3.1 mm, 0], corner: 0.8 mm), 33 deg), by: [0, 10 mm]) }
+  sensor_pocket = cut(sensor_seat, depth: 6 mm)
+  // Two zip ties hold the sensor board. There are three pairs of slots, to suit boards from 32 to 45 mm long. They run in grooves so the flaps can't touch them.
+  sketch tie_plan on yz(-21.9 mm) {
+    pair = rect(3.4 mm, 2 mm, center: [13 mm, 9.2 mm]) + rect(3.4 mm, 2 mm, center: [13 mm, -9.2 mm])
+    outline = move(turn(pair + move(pair, by: [10 mm, 0]) + move(pair, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
+  }
+  tie_slots = cut(tie_plan)
+  sketch groove_plan on yz(-21.9 mm) {
+    one = rect(3.4 mm, 20.4 mm, center: [13 mm, 0])
+    outline = move(turn(one + move(one, by: [10 mm, 0]) + move(one, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
+  }
+  tie_grooves = cut(groove_plan, depth: 1.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_face = place(origin: [-25.9 mm, 0, 0], z: [-1, 0, 0], x: [0, -0.342, 0.9397])
+  frame motor_heads = axis(motor_screws, at: motor_screws[0].counterbore_floor)
+  frame sensor_seat_at = place(origin: [-21.9 mm - sensor_wall, 0, 10 mm], z: [-1, 0, 0], x: [0, cos(33 deg), sin(33 deg)])
+  frame print_bed = place(origin: [-25.9 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

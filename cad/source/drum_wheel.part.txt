@@ -1,0 +1,37 @@
+partdown 3
+part "Drum wheel" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param pin_ring = 14.8 mm in 14..15.5 mm "Hinge circle radius"
+  // why: flaps jam against each other when the hinge play drops below about 0.3 mm a side.
+  param hole_d = 2.9 mm in 2.7..3.1 mm "Flap pin hole"
+  param rim_r = 17.1 mm in 17..17.3 mm "Drum end radius"
+  // why: the slots open outward, so one broken flap can be swapped without pulling the drum off its motor.
+  sketch star_plan on yz(18.9 mm) {
+    disc = circle(r: 16 mm)
+    slot_cut = turn(slot(from: [-pin_ring, 0], to: [-20 mm, 0], width: hole_d), -7.5 deg)
+    bore = circle(r: 8.6 mm)
+    outline = disc - spin(slot_cut, count: 24) - bore
+  }
+  star = extrude(star_plan, 1.8 mm)
+  sketch spigot_plan on yz(18.9 mm) {
+    outline = circle(r: 9.8 mm) - circle(r: 8.6 mm)
+  }
+  spigot = extrude(spigot_plan, 8.5 mm, down: true)
+  sketch key_plan on yz(18.9 mm) { keys = spin(rect(3.6 mm, 2.6 mm, center: [0, 10.3 mm]), count: 3) }
+  keys = extrude(key_plan, 6 mm, down: true)
+  // why: three fingers snap into windows in the drum, so the wheel can't creep outward and let a flap pin go.
+  // The cap's plug then sits behind them, so they can't spring back.
+  sketch slit_plan on yz(18.4 mm) { slits = spin(rect(1 mm, 4 mm, center: [3.6 mm, -9.2 mm]) + rect(1 mm, 4 mm, center: [-3.6 mm, -9.2 mm]), count: 3) }
+  slits = cut(slit_plan, depth: 9 mm)
+  sketch barb_plan on xz(-2 mm) { barb = polygon([[13.85 mm, -9.7 mm], [13.3 mm, -10.4 mm], [12.3 mm, -10.4 mm], [10.6 mm, -9.7 mm], [10.6 mm, -9.2 mm], [13.85 mm, -9.2 mm]]) }
+  barb = extrude(barb_plan, 4 mm)
+  barbs = spin(barb, count: 3, about: x)
+  // Notches on the face hold the cap at 24 places, each with its gate shut.
+  sketch notch_plan on yz(20.7 mm) { notches = spin(rect(1.3 mm, 3 mm, center: [0, 11.4 mm]), count: 24) }
+  notches = cut(notch_plan, depth: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20.7 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

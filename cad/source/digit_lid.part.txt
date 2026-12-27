@@ -1,0 +1,29 @@
+partdown 3
+part "Digit frame lid" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param front = -18.3 mm in -19..-18 mm "Front edge"
+  param back = 42 mm in 41..46 mm "Rear face"
+  param roof = 42.5 mm in 42..44 mm "Top face"
+  param floor_z = -50 mm in -51..-49 mm "Bottom face"
+  param axle_d = 5 mm in 4.6..5.2 mm "Axle"
+  sketch lid_plan on yz(22.9 mm) {
+    outline = rect(back - front, roof - floor_z, center: [(front + back) / 2, (roof + floor_z) / 2]) + rect(7.9 mm, 12 mm, center: [-10.6 mm, 44.9 mm], corner: 1 mm)
+  }
+  lid = extrude(lid_plan, 2 mm)
+  // Thicker pads let the three screw heads sit below the surface, clear of the next digit's motor.
+  sketch pad_plan on yz(20.9 mm) { pads = rect(8.3 mm, 8.3 mm, center: [back - 4.15 mm, roof - 4.15 mm]) + rect(8.3 mm, 8.3 mm, center: [back - 4.15 mm, floor_z + 4.15 mm]) + rect(7.4 mm, 8 mm, center: [-10.6 mm, 46.9 mm]) }
+  pads = extrude(pad_plan, 3 mm)
+  // The axle carries the far end of the drum. The raised ring keeps the drum off the lid.
+  sketch ring_plan on yz(23 mm) { stop = circle(r: 4.5 mm) }
+  stop = extrude(ring_plan, 0.6 mm, down: true)
+  sketch axle_plan on yz(23 mm) { axle = circle(d: axle_d) }
+  axle = extrude(axle_plan, 7 mm, down: true)
+  tip = chamfer(edges(axle.end), 0.6 mm)
+  screws = hole(lid.end, at: [[24.9 mm, back - 4 mm, roof - 4.2 mm], [24.9 mm, back - 4 mm, floor_z + 4.3 mm], [24.9 mm, -10.6 mm, 46.7 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screws, at: screws[0].counterbore_floor)
+  frame print_bed = place(origin: [24.9 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

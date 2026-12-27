@@ -1,0 +1,10 @@
+partdown 3
+part "Nut M3" {
+  material "304 stainless"
+  color "#8d9196"
+  bought
+  designation "ISO 4032 M3"
+  sketch nut_plan on xy { nut = ngon(6, across: 5.5 mm) - circle(d: 3 mm) }
+  nut = extrude(nut_plan, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

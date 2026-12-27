@@ -1,0 +1,26 @@
+partdown 3
+part "Power lead clamp" {
+  material "PLA"
+  color "#2ba39b"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param depth = 103 mm in 96..115 mm "Case depth without the back"
+  param pitch = 71.5 mm in 71..72 mm "Digit spacing"
+  param seam = 79 mm in 78..80 mm "Height of the flap seam"
+  // Drawn closed on a 4 mm lead. The gap is 0.2 mm on a 3 mm lead and 2.8 mm on a 5 mm one.
+  param lead_d = 4 mm in 3..5 mm "Power lead"
+  let gap = lead_d / sin(50 deg) - 3.7 mm
+  let near = depth - 6 mm - gap
+  sketch bar_plan on xz(-near) { bar = rect(24 mm, 9 mm, center: [46 mm, 42 mm]) }
+  bar = extrude(bar_plan, 3.6 mm)
+  sketch lead_groove on xy(47 mm) { vee = polygon([[46 mm - 2.324 mm, near + 0.1 mm], [46 mm + 2.324 mm, near + 0.1 mm], [46 mm, near - 1.85 mm]]) }
+  groove = cut(lead_groove, depth: 10 mm)
+  sketch bite_plan on xy(41 mm) { vee = polygon([[46 mm - 2.801 mm, near + 0.1 mm], [46 mm + 2.801 mm, near + 0.1 mm], [46 mm, near - 2.25 mm]]) }
+  bites = cut(bite_plan, depth: 2 mm)
+  more_bites = repeat(bites, at: [[0, 0, 0], [0, 0, 4 mm]])
+  screws = hole(bar.end, at: [[38 mm, near - 3.6 mm, 42 mm], [54 mm, near - 3.6 mm, 42 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads_1 = place(origin: [38 mm, near - 2 mm, 42 mm], z: [0, -1, 0])
+  frame heads_2 = place(origin: [54 mm, near - 2 mm, 42 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [46 mm, near - 3.6 mm, 42 mm], z: [0, -1, 0], x: [1, 0, 0])
+}
