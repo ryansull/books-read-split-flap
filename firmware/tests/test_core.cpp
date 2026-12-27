@@ -28,12 +28,20 @@ struct Drum {
   double magnet_width = 120;  // half-steps during which the sensor sees it
   bool magnet_fitted = true;
   bool reversed = false;
+  int flicker = 0;     // the sensor chatters this far either side of each edge
   int skip_steps = 0;  // steps to lose, as if a flap had jammed
   int last_phase = -1;
   long steps = 0;
   bool went_backwards = false;
 
-  bool sensor() const { return magnet_fitted && angle < magnet_width; }
+  bool sensor() const {
+    if (!magnet_fitted)
+      return false;
+    const bool at_start = angle < flicker || angle > steps_per_turn - flicker;
+    if (flicker > 0 && (at_start || std::fabs(angle - magnet_width) < flicker))
+      return static_cast<int>(angle) / 3 % 2 == 0;
+    return angle < magnet_width;
+  }
 
   void apply(uint8_t coils) {
     static const uint8_t seq[8] = {1, 3, 2, 6, 4, 12, 8, 9};
@@ -429,7 +437,7 @@ static void test_noise_and_stalls() {
   rig.counter.set_value(888);
   for (int i = 0; i < 200000 && !rig.counter.idle(); i++) {
     // A false pulse now and then, long enough to pass the debounce.
-    const bool noise = i % 5000 < 6;
+    const bool noise = i % 5000 < 20;
     for (int d = 0; d < DIGITS; d++)
       rig.drums[d].apply(rig.counter.digit(d).tick(i % 3000 == 0 ? 60000 : TICK_US, noise || rig.drums[d].sensor()));
   }
@@ -448,7 +456,7 @@ static void test_noise_anywhere() {
       rig.counter.set_value(v);
       for (int i = 0; i < 400000 && !rig.counter.idle(); i++) {
         const bool noise = !sent && rig.counter.digit(2).position() >= at;
-        for (int n = 0; n < (noise ? 6 : 1); n++)
+        for (int n = 0; n < (noise ? 20 : 1); n++)
           for (int d = 0; d < DIGITS; d++)
             rig.drums[d].apply(rig.counter.digit(d).tick(TICK_US, (noise && d == 2) || rig.drums[d].sensor()));
         sent = sent || noise;
@@ -458,6 +466,35 @@ static void test_noise_anywhere() {
     }
   }
   CHECK(wrong == 0);
+}
+
+static void test_flickering_sensor() {
+  // The sensor may chatter as the magnet comes and goes, and a drum may rest
+  // anywhere near it. Homing must always use the same edge.
+  int wrong = 0, faults = 0;
+  for (int offset = 0; offset < 4076; offset += 37) {
+    Rig rig(0);
+    rig.counter.set_check_on_change(true);
+    for (int d = 0; d < DIGITS; d++) {
+      rig.drums[d].magnet_width = 340;
+      rig.drums[d].flicker = 12;
+      rig.drums[d].angle = std::fmod(offset + 1300.0 * d, GEARBOX);
+      rig.counter.digit(d).set_offset(offset);
+    }
+    rig.settle();
+    for (int v : {1, 10, 11, 100, 101, 999, 1000 - 2}) {
+      char want[8];
+      std::snprintf(want, sizeof(want), "%3d", v);
+      rig.counter.set_value(v);
+      rig.settle();
+      if (rig.reading(20) != want)
+        wrong++;
+      if (rig.counter.fault())
+        faults++;
+    }
+  }
+  CHECK(wrong == 0);
+  CHECK(faults == 0);
 }
 
 static void test_self_test() {
@@ -510,6 +547,7 @@ int main() {
       {"64:1 gearbox", test_other_gearbox},
       {"sensor noise and long pauses", test_noise_and_stalls},
       {"a false pulse at any point", test_noise_anywhere},
+      {"a flickering sensor", test_flickering_sensor},
       {"self test", test_self_test},
       {"reversed motor, coils off", test_reverse_and_coils},
   };

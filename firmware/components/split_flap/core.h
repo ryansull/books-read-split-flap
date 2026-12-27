@@ -84,6 +84,7 @@ class Digit {
     this->position_ = 0;
     this->remaining_ = 0;
     this->test_left_ = 0;
+    this->clear_steps_ = 0;
     this->start_moving_();
   }
 
@@ -157,7 +158,7 @@ class Digit {
   static constexpr uint32_t STALL_US = 20000;
   static constexpr uint32_t HOLD_US = 150000;
   static constexpr uint32_t TEST_DWELL_US = 600000;
-  static constexpr uint32_t DEBOUNCE_TICKS = 4;
+  static constexpr uint32_t DEBOUNCE_TICKS = 16;  // 3 ms, or two steps
 
   double flap_steps_() const { return this->config_.steps_per_turn / FLAPS; }
   bool moving_() const { return this->state_ == State::HOMING || this->remaining_ > 0; }
@@ -194,6 +195,10 @@ class Digit {
   void on_magnet_() {
     const double turn = this->config_.steps_per_turn;
     if (this->state_ == State::HOMING) {
+      // Some sensors flicker as the magnet leaves too, and a drum often rests
+      // right there. Only trust an edge after a clear stretch of one flap.
+      if (this->clear_steps_ < this->flap_steps_())
+        return;
       this->position_ = 0;
       this->state_ = State::READY;
       this->retarget_(EXACT_TOLERANCE);
@@ -217,6 +222,7 @@ class Digit {
   void step_() {
     this->phase_ = (this->phase_ + (this->config_.reverse ? 7 : 1)) % 8;
     this->position_++;
+    this->clear_steps_ = this->magnet_ ? 0 : this->clear_steps_ + 1;
     if (this->ramp_ < this->config_.ramp_steps)
       this->ramp_++;
     if (this->state_ == State::READY)
@@ -282,6 +288,7 @@ class Digit {
   int offset_{0};
   int position_{0};   // steps since the magnet's edge
   int remaining_{0};  // steps still to go
+  int clear_steps_{0};  // steps since the sensor last saw the magnet
   int turn_error_{0};
   int ramp_{0};
   int phase_{0};
