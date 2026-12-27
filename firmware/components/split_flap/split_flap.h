@@ -27,6 +27,7 @@ class SplitFlap : public Component {
   float get_setup_priority() const override { return setup_priority::HARDWARE; }
 
   void set_speed(uint32_t half_steps_per_second) { this->speed_ = half_steps_per_second; }
+  void set_check_on_change(bool check) { this->counter_.set_check_on_change(check); }
   void set_steps_per_turn(double steps) { this->steps_per_turn_ = steps; }
   void set_motor_pin(int digit, int coil, InternalGPIOPin *pin) { this->motor_pins_[digit][coil] = pin; }
   void set_sensor_pin(int digit, InternalGPIOPin *pin) { this->sensor_pins_[digit] = pin; }

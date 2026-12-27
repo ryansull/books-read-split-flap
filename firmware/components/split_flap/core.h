@@ -71,6 +71,9 @@ class Digit {
     if (glyph == this->glyph_)
       return;
     this->glyph_ = glyph;
+    // A new number is a good moment to try a stopped drum again.
+    if (this->state_ == State::FAULT)
+      this->home();
     if (this->state_ == State::READY && this->test_left_ == 0)
       this->retarget_(this->remaining_ > 0 ? EXACT_TOLERANCE : this->flap_steps_() / 4);
   }
@@ -106,9 +109,10 @@ class Digit {
       this->clock_us_ = 0;
     }
 
-    const bool edge = this->magnet_arrived_(magnet);
-    // Ignore the sensor while the coils are off: the drum can't have moved.
-    if (edge && this->energised_)
+    // Don't look at the sensor while the coils are off. The gears have some play,
+    // so a resting drum can shift onto the magnet. Noticing that here would use up
+    // the edge, and the next turn would end in a false fault.
+    if ((this->energised_ || this->moving_()) && this->magnet_arrived_(magnet))
       this->on_magnet_();
 
     if (this->moving_()) {
@@ -296,6 +300,11 @@ class Counter {
   Digit &digit(int i) { return this->digits_[i]; }
   const Digit &digit(int i) const { return this->digits_[i]; }
 
+  // Pass every magnet again whenever the number changes. A drum that was knocked
+  // or slipped would otherwise stay wrong for months, since one new book only
+  // moves one drum by one flap.
+  void set_check_on_change(bool check) { this->check_on_change_ = check; }
+
   // Until there is a number to show, every digit shows the book icon.
   void begin(int stored_value) {
     this->value_ = stored_value < 0 ? -1 : std::min(stored_value, MAX_VALUE);
@@ -314,6 +323,12 @@ class Counter {
       return false;
     this->value_ = whole;
     this->update_glyphs_();
+    if (this->check_on_change_) {
+      for (auto &digit : this->digits_) {
+        if (digit.state() != State::HOMING)
+          digit.home();
+      }
+    }
     return true;
   }
   int value() const { return this->value_; }
@@ -350,6 +365,7 @@ class Counter {
 
   std::array<Digit, DIGITS> digits_{};
   int value_{-1};
+  bool check_on_change_{false};
 };
 
 }  // namespace split_flap_core

@@ -11,6 +11,7 @@ from esphome.const import CONF_ID
 
 DIGITS = 3
 
+CONF_CHECK_ON_CHANGE = "check_on_change"
 CONF_DIGITS = "digits"
 CONF_MOTOR_PINS = "motor_pins"
 CONF_SENSOR_PIN = "sensor_pin"
@@ -42,6 +43,10 @@ CONFIG_SCHEMA = cv.All(
             cv.Required(CONF_DIGITS): cv.All(
                 [DIGIT_SCHEMA], cv.Length(min=DIGITS, max=DIGITS)
             ),
+            # Turn every drum past its magnet when the number changes, so that a
+            # slipped drum can't stay wrong. Set to false to move only the flaps
+            # that change.
+            cv.Optional(CONF_CHECK_ON_CHANGE, default=True): cv.boolean,
             # Half-steps per second. 28BYJ-48 motors start missing steps
             # somewhere above 800.
             cv.Optional(CONF_SPEED, default=650): cv.int_range(min=100, max=1000),
@@ -57,6 +62,7 @@ CONFIG_SCHEMA = cv.All(
 async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
+    cg.add(var.set_check_on_change(config[CONF_CHECK_ON_CHANGE]))
     cg.add(var.set_speed(config[CONF_SPEED]))
     cg.add(var.set_steps_per_turn(config[CONF_STEPS_PER_TURN]))
     for index, digit in enumerate(config[CONF_DIGITS]):

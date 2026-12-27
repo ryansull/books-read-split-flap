@@ -313,6 +313,87 @@ static void test_missing_magnet() {
   CHECK(dead.drums[0].steps <= GEARBOX * 1.5 + 2);
 }
 
+static void test_drum_shifts_at_rest() {
+  // The gears have play, so a resting drum can roll onto its magnet while the
+  // other digits are still turning. It must still be seen on the next turn.
+  int faults = 0;
+  for (int offset = 4020; offset < 4076; offset += 5) {
+    Digit digit;
+    digit.configure(MotorConfig{});
+    digit.set_offset(offset);
+    Drum drum;
+    drum.angle = 300;
+    auto run = [&]() {
+      for (int i = 0; i < 400000 && !digit.idle(); i++)
+        drum.apply(digit.tick(TICK_US, drum.sensor()));
+    };
+    digit.show(GLYPH_BLANK);
+    digit.home();
+    run();
+    for (int g = 1; g <= 3 * FLAPS; g++) {
+      digit.show(g % GLYPHS);
+      run();
+      if (g == GLYPHS) {
+        drum.angle = std::fmod(drum.angle + 60, GEARBOX);
+        for (int i = 0; i < 1000; i++)
+          drum.apply(digit.tick(TICK_US, drum.sensor()));
+      }
+    }
+    if (digit.state() != State::READY)
+      faults++;
+  }
+  CHECK(faults == 0);
+}
+
+static void test_fault_clears_on_new_number() {
+  Rig rig(5);
+  rig.drums[2].magnet_fitted = false;
+  rig.settle();
+  CHECK(rig.counter.fault());
+  rig.drums[2].magnet_fitted = true;
+  CHECK(rig.go(6) == "  6");
+  CHECK(!rig.counter.fault());
+}
+
+static void test_check_on_change() {
+  // Knock every drum by three flaps. The next number must be right on all three,
+  // the hundreds included, and the check must not cost much time.
+  Rig rig(105);
+  rig.counter.set_check_on_change(true);
+  rig.settle();
+  for (auto &drum : rig.drums)
+    drum.angle = std::fmod(drum.angle + 3 * GEARBOX / FLAPS, GEARBOX);
+  CHECK(rig.reading() != "105");
+  rig.counter.set_value(106);
+  const double seconds = rig.settle();
+  CHECK(seconds > 0 && seconds < 12);
+  CHECK(rig.reading() == "106");
+  CHECK(!rig.backwards());
+
+  // All three stopped by a fault: one new number brings them all back.
+  for (auto &drum : rig.drums)
+    drum.magnet_fitted = false;
+  rig.go(107);
+  CHECK(rig.counter.fault());
+  for (auto &drum : rig.drums)
+    drum.magnet_fitted = true;
+  CHECK(rig.go(108) == "108");
+  CHECK(!rig.counter.fault());
+
+  // Several changes in a row, some of them while it is still looking for home.
+  for (int v = 109; v < 130; v++) {
+    rig.counter.set_value(v);
+    for (int i = 0; i < 3000; i++)
+      rig.tick();
+  }
+  CHECK(rig.settle() > 0);
+  CHECK(rig.reading() == "129");
+  // An unchanged number moves nothing.
+  const long before = rig.drums[2].steps;
+  CHECK(rig.go(129) == "129");
+  CHECK(rig.drums[2].steps == before);
+}
+
 static void test_lost_steps() {
   Rig rig(0);
   rig.settle();
@@ -422,6 +503,9 @@ int main() {
       {"any calibration offset", test_offsets},
       {"flap beside the magnet", test_flap_beside_magnet},
       {"missing magnet", test_missing_magnet},
+      {"drum shifts at rest", test_drum_shifts_at_rest},
+      {"fault clears on a new number", test_fault_clears_on_new_number},
+      {"check on every change", test_check_on_change},
       {"lost steps", test_lost_steps},
       {"64:1 gearbox", test_other_gearbox},
       {"sensor noise and long pauses", test_noise_and_stalls},

@@ -29,7 +29,14 @@ external_components:
 logger:
   hardware_uart: USB_SERIAL_JTAG
 
+# Save a calibration within seconds, in case the power is unplugged.
+preferences:
+  flash_write_interval: 5s
+
+# Every restart turns all the drums. The default is to restart every 15 minutes
+# while Home Assistant or WiFi is down, so make that once a day.
 api:
+  reboot_timeout: 24h
   encryption:
     key: !secret api_encryption_key
 
@@ -38,6 +45,7 @@ ota:
     password: !secret ota_password
 
 wifi:
+  reboot_timeout: 24h
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   ap:
@@ -51,22 +59,27 @@ split_flap:
   digits:
     # Left to right. Motor pins are IN1, IN2, IN3, IN4 on each driver board.
     # If a drum turns the wrong way, add `reverse: true` to that digit.
-    # If "Magnet" reads on when the magnet is away, set that sensor's
-    # `inverted` to true.
+    # The pull-ups make a sensor wire that has come loose show up as a fault.
     # Keep sensors off GPIO43: the chip drives that pin at start-up, which is
     # harmless to a motor driver but would fight a sensor's output.
     - motor_pins: [GPIO1, GPIO2, GPIO3, GPIO4]
       sensor_pin:
         number: GPIO12
-        inverted: false
+        mode:
+          input: true
+          pullup: true
     - motor_pins: [GPIO5, GPIO6, GPIO7, GPIO8]
       sensor_pin:
         number: GPIO13
-        inverted: false
+        mode:
+          input: true
+          pullup: true
     - motor_pins: [GPIO9, GPIO10, GPIO11, GPIO43]  # GPIO43 is marked TX
       sensor_pin:
         number: GPIO44  # marked RX
-        inverted: false
+        mode:
+          input: true
+          pullup: true
 
 sensor:
   - platform: homeassistant
