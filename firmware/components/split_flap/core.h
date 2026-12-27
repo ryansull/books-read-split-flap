@@ -45,7 +45,7 @@ inline Glyphs glyphs_for(int value) {
 struct MotorConfig {
   // 28BYJ-48 half-steps per output turn: 64 x (32 x 22 x 26 x 31) / (9 x 11 x 9 x 10).
   double steps_per_turn = 4075.7728;
-  uint32_t cruise_us = 1538;  // about 650 half-steps/s, 9.6 rpm
+  uint32_t cruise_us = 1667;  // about 600 half-steps/s, 8.8 rpm
   uint32_t start_us = 3500;
   int ramp_steps = 40;
   bool reverse = false;

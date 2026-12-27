@@ -47,9 +47,9 @@ CONFIG_SCHEMA = cv.All(
             # slipped drum can't stay wrong. Set to false to move only the flaps
             # that change.
             cv.Optional(CONF_CHECK_ON_CHANGE, default=True): cv.boolean,
-            # Half-steps per second. 28BYJ-48 motors start missing steps
-            # somewhere above 800.
-            cv.Optional(CONF_SPEED, default=650): cv.int_range(min=100, max=1000),
+            # Half-steps per second. A flap needs about 0.26 s to fall, and at 650
+            # the next one arrives just then. Faster and flaps would pile up.
+            cv.Optional(CONF_SPEED, default=600): cv.int_range(min=100, max=650),
             cv.Optional(CONF_STEPS_PER_TURN, default=4075.7728): cv.float_range(
                 min=4000, max=4200
             ),

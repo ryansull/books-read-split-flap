@@ -61,7 +61,7 @@ class SplitFlap : public Component {
   InternalGPIOPin *motor_pins_[DIGITS][4]{};
   InternalGPIOPin *sensor_pins_[DIGITS]{};
   bool reverse_[DIGITS]{};
-  uint32_t speed_{650};
+  uint32_t speed_{600};
   double steps_per_turn_{4075.7728};
 
   Mutex mutex_;
