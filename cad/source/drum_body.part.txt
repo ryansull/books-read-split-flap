@@ -31,9 +31,9 @@ part "Drum" {
   // A small hole behind the magnet, to push it out and turn it over.
   sketch push_plan on yz(-17 mm) { push = circle(d: 1.6 mm, center: [0, 9 mm]) }
   push_hole = cut(push_plan, depth: 3 mm)
-  // N marks the magnet's north side, facing out. The notch in the rim marks the blank flap's hole.
+  // M marks the magnet's end. The notch in the rim marks the blank flap's hole.
   sketch mark_plan on yz(-20.5 mm) {
-    letter = move(mirror(text("N", height: 4 mm, font: bold, at: [0, 0], align: center), across: y), by: [6.6 mm, 5.2 mm])
+    letter = move(mirror(text("M", height: 4 mm, font: bold, at: [0, 0], align: center), across: y), by: [6.6 mm, 5.2 mm])
     first = circle(d: 1.2 mm, center: [-17.2 mm * cos(7.5 deg), 17.2 mm * sin(7.5 deg)])
     marks = letter + first
   }

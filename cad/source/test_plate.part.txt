@@ -5,19 +5,40 @@ part "Fit test: motor and sensor wall" {
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
   // A piece of the digit frame's wall: motor holes, sensor pocket, tie slots and three pilot holes to try a screw in.
-  param sensor_wall = 1.8 mm in 1..2.4 mm "Wall between sensor and magnet"
-  sketch plate_plan on yz(-25.9 mm) { plate = rect(66 mm, 64 mm, center: [15 mm, 9 mm], corner: 2 mm) }
+  sketch plate_plan on yz(-25.9 mm) { plate = rect(66 mm, 70 mm, center: [15 mm, 12 mm], corner: 2 mm) }
   plate = extrude(plate_plan, 4 mm)
-  sketch shaft_plan on yz(-21.9 mm) { shaft_round = circle(d: 9.8 mm) }
+  // The ring that the drum rests on, as in the real frame, so the drum can be tried on the motor.
+  sketch stop_plan on yz(-22 mm) { stop = circle(r: 7 mm) }
+  stop_ring = extrude(stop_plan, 0.9 mm)
+  sketch shaft_plan on yz(-21 mm) { shaft_round = circle(d: 9.8 mm) }
   shaft_hole = cut(shaft_plan)
   motor_screws = hole(plate.end, at: [[19.18 mm, -1.53 mm], [-13.70 mm, -13.50 mm]], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: 2.2 mm)
-  sketch sensor_plan on yz(-21.9 mm - sensor_wall) { sensor_box = move(turn(rect(13.5 mm, 5.6 mm, center: [3.1 mm, 0], corner: 0.8 mm), 33 deg), by: [0, 10 mm]) }
-  sensor_pocket = cut(sensor_plan, depth: 6 mm)
-  sketch tie_plan on yz(-21.9 mm) {
-    pair = rect(3.4 mm, 2 mm, center: [13 mm, 9.2 mm]) + rect(3.4 mm, 2 mm, center: [13 mm, -9.2 mm])
-    outline = move(turn(pair + move(pair, by: [10 mm, 0]) + move(pair, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
-  }
+  // why: the sensor board lies inside the wall, so its two prongs pass below the motor. Its edges rest on slopes, which fit boards 14 to 15.2 mm wide.
+  sketch channel_plan on yz(-24.2 mm) { channel = move(turn(rect(41.40 mm, 15.60 mm, center: [19.80 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_channel = cut(channel_plan, depth: 3 mm)
+  // why: the floor of this pocket sets the magnet gap at about 2.9 mm. The sensor is pressed down until it touches.
+  sketch chip_plan on yz(-23.7 mm) { chip = move(turn(rect(6.70 mm, 5.80 mm, center: [1.05 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  chip_pocket = cut(chip_plan, depth: 4 mm)
+  // Sloped seat at the prongs and the sensor.
+  sketch seat_low_1 on yz(-24.2 mm) { low = move(turn(rect(5.30 mm, 15.60 mm, center: [1.75 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch seat_high_1 on yz(-23.7 mm) { high = move(turn(rect(5.30 mm, 14.60 mm, center: [1.75 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_seat_1 = cut(loft: [seat_low_1, seat_high_1])
+  // Sloped seat at the solder joints, open right through.
+  sketch seat_low_2 on yz(-24.2 mm) { low = move(turn(rect(36.10 mm, 15.60 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch seat_high_2 on yz(-21.8 mm) { high = move(turn(rect(36.10 mm, 10.80 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_seat_2 = cut(loft: [seat_low_2, seat_high_2])
+  // why: a flap that leans over slides up this bevel, and can't catch on the opening.
+  sketch bevel_low on yz(-22.7 mm) { low = move(turn(rect(36.10 mm, 11.20 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch bevel_high on yz(-21.8 mm) { high = move(turn(rect(37.90 mm, 13.00 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  opening_bevel = cut(loft: [bevel_low, bevel_high])
+  // Two small zip ties hold the board. Inside, they lie in grooves that keep them out of the flaps' way.
+  sketch tie_plan on yz(-21.9 mm) { slots = move(turn(rect(3.2 mm, 2 mm, center: [11.8 mm, 10.2 mm]) + rect(3.2 mm, 2 mm, center: [11.8 mm, -10.2 mm]) + rect(3.2 mm, 2 mm, center: [26.7 mm, 10.2 mm]) + rect(3.2 mm, 2 mm, center: [26.7 mm, -10.2 mm]), 33 deg), by: [0, 10 mm]) }
   tie_slots = cut(tie_plan)
+  sketch groove_plan on yz(-21.9 mm) { grooves = move(turn(rect(3.2 mm, 22.4 mm, center: [11.8 mm, 0]) + rect(3.2 mm, 22.4 mm, center: [26.7 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  tie_grooves = cut(groove_plan, depth: 1.2 mm)
+  // Room for the plugs on the board's pins.
+  sketch plug_plan on yz(-24.3 mm) { plugs = move(turn(rect(21.60 mm, 11.80 mm, center: [51.20 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  plug_room = cut(plug_plan, depth: 3 mm)
   sketch block_plan on yz(-22 mm) { block = rect(30 mm, 8 mm, center: [30 mm, -18 mm]) }
   block = extrude(block_plan, 5 mm)
   pilot_25 = hole(block.end, at: [20 mm, -18 mm], d: 2.5 mm, depth: 7 mm)

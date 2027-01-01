@@ -16,15 +16,15 @@ A 3D-printed, retro clock that flips to the number of **books read this year**. 
 1. [Parts, tools and filament](docs/1-parts.md)
 2. [Printing](docs/2-printing.md)
 3. [Setting up the board and Home Assistant](docs/3-setup.md)
-4. [Putting it together](docs/4-assembly.md)
-5. [Wiring](docs/5-wiring.md)
+4. [Step-by-step assembly](docs/4-assembly.md), with a picture for each of the 37 steps ([PDF](docs/assembly-guide.pdf))
+5. [Wiring diagrams and checklists](docs/5-wiring.md)
 6. [Calibrating, and fixing problems](docs/6-calibration.md)
 
 ## What's in here
 
 | Folder | Contents |
 |---|---|
-| `cad/print` | Print files, numbered in the order to print them |
+| `cad/print` | Print files, numbered by plate. [Printing](docs/2-printing.md) has the order |
 | `cad/source` | The editable design, for the Partdown CAD tool in Claude's 3D Builds |
 | `firmware` | ESPHome settings, the drum code and its tests |
 | `docs` | The guides above |

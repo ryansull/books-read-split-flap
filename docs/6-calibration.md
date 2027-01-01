@@ -4,6 +4,8 @@
 
 Each drum finds its magnet, then turns a set number of steps to its first flap. You set those steps once per digit.
 
+With only one digit connected, use **800** instead of 888, and ignore **Fault**: it stays on until all three are connected.
+
 1. Set **Books Read** to **888** in Home Assistant and wait for the drums to stop.
 2. On the **Books Counter** device, change **Digit 1 Offset**:
 

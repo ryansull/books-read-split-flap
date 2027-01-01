@@ -1,0 +1,17 @@
+partdown 3
+part "Helper: side prop" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 2, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+  // A digit frame lies on this on its left side, with the motor hanging free. Axes match the frame, seen from above.
+  sketch base_plan on xy(-3 mm) { base = rect(66 mm, 104 mm, center: [12 mm, -1 mm], corner: 4 mm) - rect(40 mm, 62 mm, center: [13 mm, -4 mm], corner: 4 mm) }
+  base = extrude(base_plan, 3 mm)
+  sketch rest_plan on xy { rests = rect(60.3 mm, 11 mm, center: [11.85 mm, -44.5 mm]) + rect(14 mm, 14 mm, center: [-11.3 mm, 35.5 mm]) + rect(14 mm, 6.2 mm, center: [37 mm, 47.9 mm]) }
+  rests = extrude(rest_plan, 24 mm)
+  // Low lips keep the frame from sliding off.
+  sketch lip_plan on xy { lips = rect(66 mm, 2.6 mm, center: [12 mm, -51.7 mm]) + rect(2.4 mm, 14 mm, center: [-19.8 mm, -46 mm]) + rect(2.4 mm, 14 mm, center: [43.8 mm, -46 mm]) + rect(2.4 mm, 14 mm, center: [-19.8 mm, 35.5 mm]) + rect(14 mm, 2.5 mm, center: [37 mm, 49.75 mm]) }
+  lips = extrude(lip_plan, 28 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -3 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

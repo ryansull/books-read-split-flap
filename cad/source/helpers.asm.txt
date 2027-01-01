@@ -1,0 +1,19 @@
+partdown 3
+assembly "Helpers" {
+  // Printed aids for putting the clock together. None of them stays in it.
+  use stand = part("drum_stand.part")
+  use prop = part("side_prop.part")
+  use wire_stand_a = part("wiring_stand.part")
+  use wire_stand_b = part("wiring_stand.part")
+  use pad_a = part("face_pad.part")
+  use pad_b = part("face_pad.part")
+  use pad_c = part("face_pad.part")
+  use pad_d = part("face_pad.part")
+  joint prop_joint = fixed(stand.seat, prop.seat, same_way: true, offset_a: place(origin: [90 mm, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint a_joint = fixed(stand.seat, wire_stand_a.seat, same_way: true, offset_a: place(origin: [-60 mm, 20 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint b_joint = fixed(stand.seat, wire_stand_b.seat, same_way: true, offset_a: place(origin: [-90 mm, 20 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_a_joint = fixed(stand.seat, pad_a.seat, same_way: true, offset_a: place(origin: [-30 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_b_joint = fixed(stand.seat, pad_b.seat, same_way: true, offset_a: place(origin: [-8 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_c_joint = fixed(stand.seat, pad_c.seat, same_way: true, offset_a: place(origin: [14 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_d_joint = fixed(stand.seat, pad_d.seat, same_way: true, offset_a: place(origin: [36 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+}

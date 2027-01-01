@@ -4,20 +4,28 @@ part "Hall sensor KY-024" {
   color "#a3282c"
   bought
   designation "KY-024 linear Hall sensor module, run at 3.3 V"
-  // rough: boards differ, up to 45 x 15 mm. Origin is the middle of the sensor's marked face.
-  param lead = 8 mm in 4..10 mm "Sensor to board"
-  param long = 38 mm in 32..45 mm "Board length"
+  // rough: drawn from photos of a Joy-IT board. Origin is the middle of the sensor's marked face, which points at the magnet.
+  param tip = 1.2 mm in -0.5..2.4 mm "Sensor's middle to the prong tips"
+  param long = 35.7 mm in 32..37 mm "Board length"
+  param wide = 15 mm in 14..15.2 mm "Board width"
+  // The board's lower edges rest on the frame's slopes, so a narrow board sits a little deeper.
+  let sole = max(wide / 2 - 7.25 mm, 0.02 mm)
   sketch chip_plan on xy { chip = rect(3 mm, 4.1 mm) }
   chip = extrude(chip_plan, 1.6 mm)
-  sketch leg_plan on xy(0.6 mm) { legs = rect(lead, 3 mm, center: [0.5 mm + lead / 2, 0]) }
-  legs = extrude(leg_plan, 0.5 mm)
-  sketch riser_plan on xy(0.6 mm) { riser = rect(1 mm, 3 mm, center: [lead + 0.2 mm, 0]) }
-  riser = extrude(riser_plan, 3 mm)
-  sketch board_plan on xy(2.4 mm) { board = rect(long, 15 mm, center: [lead + long / 2, 0]) }
+  sketch leg_plan on xz(-2.5 mm) { legs = polygon([[1.4 mm, 0.5 mm], [2.2 mm, 0.5 mm], [5 mm, sole + 1.7 mm], [tip + 5.9 mm, sole + 1.5 mm], [tip + 7.4 mm, sole + 1.5 mm], [tip + 7.4 mm, sole + 2.2 mm], [4.8 mm, sole + 2.2 mm], [2 mm, 1 mm], [1.4 mm, 1 mm]]) }
+  legs = extrude(leg_plan, 5 mm)
+  sketch board_plan on xy(sole) { board = rect(long, wide, center: [tip + long / 2, 0]) - rect(10.4 mm, 8.4 mm, center: [tip, 0]) }
   board = extrude(board_plan, 1.6 mm)
-  sketch trim_plan on xy(4 mm) { trimmer = rect(6.8 mm, 9.5 mm, center: [lead + 9 mm, 0]) + rect(5 mm, 5 mm, center: [lead + 20 mm, 0]) }
-  trimmer = extrude(trim_plan, 7 mm)
-  sketch pin_plan on xy(4 mm) { header = rect(6 mm, 10.2 mm, center: [lead + long - 3 mm, 0]) }
-  header = extrude(pin_plan, 2.6 mm)
+  // Solder joints under the board.
+  sketch joint_plan on xy(sole) { joints = rect(1.9 mm, 7 mm, center: [tip + 7 mm, 0]) + rect(6.8 mm, 1.9 mm, center: [tip + 17.8 mm, -3.8 mm]) + rect(1.9 mm, 9.6 mm, center: [tip + long - 2.4 mm, 0]) }
+  joints = extrude(joint_plan, 1.5 mm, down: true)
+  sketch trim_plan on xy(sole + 1.5 mm) { trimmer = rect(10 mm, 4.8 mm, center: [tip + 18.3 mm, -3.4 mm]) }
+  trimmer = extrude(trim_plan, 11 mm)
+  sketch part_plan on xy(sole + 1.5 mm) { chips = rect(4.2 mm, 5 mm, center: [tip + 17.8 mm, 3.6 mm]) + rect(1.8 mm, 12 mm, center: [tip + 10.5 mm, 0]) }
+  chips = extrude(part_plan, 1.6 mm)
+  sketch header_plan on xy(sole + 1.5 mm) { header = rect(2.5 mm, 10.2 mm, center: [tip + long - 2.3 mm, 0]) }
+  header = extrude(header_plan, 2.6 mm)
+  sketch pin_plan on yz(tip + long - 2 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-3.81 mm, sole + 2.9 mm], to: [3.81 mm, sole + 2.9 mm], count: 4)) }
+  pins = extrude(pin_plan, 7.1 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

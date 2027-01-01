@@ -18,7 +18,8 @@ part "Digit frame" {
     outer = rect(back - front, roof - floor_z, center: [(front + back) / 2, (roof + floor_z) / 2])
     inner = rect(back - 2 mm - front + 10 mm, roof - floor_z - 4 mm, center: [(front - 10 mm + back - 2 mm) / 2, (roof + floor_z) / 2])
     // The bar that holds back the top flap until its pin lets it fall.
-    bar = rect(2 mm, roof - 31.6 mm, center: [front + 1 mm, (roof + 31.6 mm) / 2])
+    // why: its lower edge slopes up toward the front, so a flap's tip slides off it while the drum goes in.
+    bar = polygon([[front, roof], [front + 2 mm, roof], [front + 2 mm, 31.6 mm], [front, 33.6 mm]])
     outline = outer - inner + bar
   }
   walls = extrude(wall_plan, 44.9 mm)
@@ -35,7 +36,7 @@ part "Digit frame" {
   sketch lane_wall_plan on yz(-25.9 mm) { lane_wall = polygon([[-12 mm, roof - 0.2 mm], [-12 mm, 47.5 mm], [back, 47.5 mm], [back, roof - 0.2 mm]]) }
   lane_wall = extrude(lane_wall_plan, 2.2 mm)
   sketch lane_plan on xz(-back) {
-    lane_1 = polygon([[-20.2 mm, roof - 0.2 mm], [-15.8 mm, 46.5 mm], [-14.6 mm, 46.5 mm], [-14.6 mm, roof - 0.2 mm]])
+    lane_1 = polygon([[-19.3 mm, roof - 0.2 mm], [-14.9 mm, 46.5 mm], [-13.7 mm, 46.5 mm], [-13.7 mm, roof - 0.2 mm]])
     lane_2 = polygon([[-6.8 mm, roof - 0.2 mm], [-2.8 mm, 46.5 mm], [-1.6 mm, 46.5 mm], [-1.6 mm, roof - 0.2 mm]])
     lane_3 = polygon([[2.4 mm, roof - 0.2 mm], [6.6 mm, 46.5 mm], [7.8 mm, 46.5 mm], [7.8 mm, roof - 0.2 mm]])
     lanes = lane_1 + lane_2 + lane_3
@@ -56,26 +57,36 @@ part "Digit frame" {
   shaft_hole = cut(shaft_plan, depth: 6 mm)
   // The two motor screws go in from inside, with their heads below the surface and a nut behind each motor ear.
   motor_screws = hole(plate.end.near([-21.9 mm, 19.18 mm, -1.53 mm]), at: [[-21.9 mm, 19.18 mm, -1.53 mm], [-21.9 mm, -13.70 mm, -13.50 mm]], d: motor_hole, counterbore_d: 6.6 mm, counterbore_depth: 2.2 mm)
-  // why: the pocket's floor sets the magnet gap at about 2.9 mm. Add paper behind the sensor's face to widen it, up to 4 mm.
-  // rough: KY-024 boards differ. The 33 deg slope clears the motor for boards that start 5 mm or more from the sensor.
-  param sensor_wall = 1.8 mm in 1..2.4 mm "Wall between sensor and magnet"
-  sketch sensor_seat on yz(-21.9 mm - sensor_wall) { sensor_box = move(turn(rect(13.5 mm, 5.6 mm, center: [3.1 mm, 0], corner: 0.8 mm), 33 deg), by: [0, 10 mm]) }
-  sensor_pocket = cut(sensor_seat, depth: 6 mm)
-  // Two zip ties hold the sensor board. There are three pairs of slots, to suit boards from 32 to 45 mm long. They run in grooves so the flaps can't touch them.
-  sketch tie_plan on yz(-21.9 mm) {
-    pair = rect(3.4 mm, 2 mm, center: [13 mm, 9.2 mm]) + rect(3.4 mm, 2 mm, center: [13 mm, -9.2 mm])
-    outline = move(turn(pair + move(pair, by: [10 mm, 0]) + move(pair, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
-  }
+  // why: the sensor board lies inside the wall, so its two prongs pass below the motor. Its edges rest on slopes, which fit boards 14 to 15.2 mm wide.
+  sketch channel_plan on yz(-24.2 mm) { channel = move(turn(rect(41.40 mm, 15.60 mm, center: [19.80 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_channel = cut(channel_plan, depth: 3 mm)
+  // why: the floor of this pocket sets the magnet gap at about 2.9 mm. The sensor is pressed down until it touches.
+  sketch chip_plan on yz(-23.7 mm) { chip = move(turn(rect(6.70 mm, 5.80 mm, center: [1.05 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  chip_pocket = cut(chip_plan, depth: 4 mm)
+  // Sloped seat at the prongs and the sensor.
+  sketch seat_low_1 on yz(-24.2 mm) { low = move(turn(rect(5.30 mm, 15.60 mm, center: [1.75 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch seat_high_1 on yz(-23.7 mm) { high = move(turn(rect(5.30 mm, 14.60 mm, center: [1.75 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_seat_1 = cut(loft: [seat_low_1, seat_high_1])
+  // Sloped seat at the solder joints, open right through.
+  sketch seat_low_2 on yz(-24.2 mm) { low = move(turn(rect(36.10 mm, 15.60 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch seat_high_2 on yz(-21.8 mm) { high = move(turn(rect(36.10 mm, 10.80 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  board_seat_2 = cut(loft: [seat_low_2, seat_high_2])
+  // why: a flap that leans over slides up this bevel, and can't catch on the opening.
+  sketch bevel_low on yz(-22.7 mm) { low = move(turn(rect(36.10 mm, 11.20 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  sketch bevel_high on yz(-21.8 mm) { high = move(turn(rect(37.90 mm, 13.00 mm, center: [22.45 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  opening_bevel = cut(loft: [bevel_low, bevel_high])
+  // Two small zip ties hold the board. Inside, they lie in grooves that keep them out of the flaps' way.
+  sketch tie_plan on yz(-21.9 mm) { slots = move(turn(rect(3.2 mm, 2 mm, center: [11.8 mm, 10.2 mm]) + rect(3.2 mm, 2 mm, center: [11.8 mm, -10.2 mm]) + rect(3.2 mm, 2 mm, center: [26.7 mm, 10.2 mm]) + rect(3.2 mm, 2 mm, center: [26.7 mm, -10.2 mm]), 33 deg), by: [0, 10 mm]) }
   tie_slots = cut(tie_plan)
-  sketch groove_plan on yz(-21.9 mm) {
-    one = rect(3.4 mm, 20.4 mm, center: [13 mm, 0])
-    outline = move(turn(one + move(one, by: [10 mm, 0]) + move(one, by: [20 mm, 0]), 33 deg), by: [0, 10 mm])
-  }
-  tie_grooves = cut(groove_plan, depth: 1.8 mm)
+  sketch groove_plan on yz(-21.9 mm) { grooves = move(turn(rect(3.2 mm, 22.4 mm, center: [11.8 mm, 0]) + rect(3.2 mm, 22.4 mm, center: [26.7 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  tie_grooves = cut(groove_plan, depth: 1.2 mm)
+  // Room for the plugs on the board's pins.
+  sketch plug_plan on yz(-24.3 mm) { plugs = move(turn(rect(21.60 mm, 11.80 mm, center: [51.20 mm, 0]), 33 deg), by: [0, 10 mm]) }
+  plug_room = cut(plug_plan, depth: 3 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame motor_face = place(origin: [-25.9 mm, 0, 0], z: [-1, 0, 0], x: [0, -0.342, 0.9397])
   frame motor_heads = axis(motor_screws, at: motor_screws[0].counterbore_floor)
-  frame sensor_seat_at = place(origin: [-21.9 mm - sensor_wall, 0, 10 mm], z: [-1, 0, 0], x: [0, cos(33 deg), sin(33 deg)])
+  frame sensor_seat_at = place(origin: [-23.7 mm, 0, 10 mm], z: [-1, 0, 0], x: [0, cos(33 deg), sin(33 deg)])
   frame print_bed = place(origin: [-25.9 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
 }

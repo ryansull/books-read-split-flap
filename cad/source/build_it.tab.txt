@@ -1,0 +1,1241 @@
+{
+ "title": "Build it",
+ "about": "Print the parts and put them together",
+ "show": "build",
+ "format": "4.163",
+ "buy": [
+  {
+   "name": "{material} filament, dark brown",
+   "parts": [
+    "digit_frame.part",
+    "digit_lid.part",
+    "drum_body.part",
+    "drum_wheel.part",
+    "drum_cap.part",
+    "flap_blank_card.part",
+    "flap_0_card.part",
+    "flap_1_card.part",
+    "flap_2_card.part",
+    "flap_3_card.part",
+    "flap_4_card.part",
+    "flap_5_card.part",
+    "flap_6_card.part",
+    "flap_7_card.part",
+    "flap_8_card.part",
+    "flap_9_card.part",
+    "flap_book_card.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus brims and color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, cream",
+   "parts": [
+    "clock_face.part",
+    "flap_0_ink.part",
+    "flap_1_ink.part",
+    "flap_2_ink.part",
+    "flap_3_ink.part",
+    "flap_4_ink.part",
+    "flap_5_ink.part",
+    "flap_6_ink.part",
+    "flap_7_ink.part",
+    "flap_8_ink.part",
+    "flap_9_ink.part",
+    "flap_book_ink.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus brims and color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, turquoise",
+   "parts": [
+    "clock_shell.part",
+    "clock_back.part",
+    "lead_clamp.part",
+    "clock_words.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus brims and color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, wood brown",
+   "parts": [
+    "clock_leg.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus brims and color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, gold",
+   "parts": [
+    "clock_trim.part",
+    "clock_knob.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus brims and color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "Printed fit test and helpers",
+   "note": "Two more plates in dark brown: the fit test, then a drum stand, a side prop, two leaning stands and four pads"
+  },
+  {
+   "name": "Jumper wires, 20 cm, female to female",
+   "count": 15,
+   "note": "12 for the motors and 3 for the sensors. Buy 20 or more"
+  },
+  {
+   "name": "Jumper wires, 20 cm, male to female",
+   "count": 15,
+   "note": "9 for power and 6 for the sensors. Buy 20 or more"
+  },
+  {
+   "name": "Jumper wire, 20 cm, male to male",
+   "count": 1,
+   "note": "Links the two GND connectors. 10 cm is too short"
+  },
+  {
+   "name": "USB-A to bare-wire power lead",
+   "count": 1,
+   "note": "Round, 4 to 4.5 mm thick, two wires, 20 to 22 AWG"
+  },
+  {
+   "name": "USB-A charger, 5 V, 2.4 to 3 A",
+   "count": 1,
+   "note": "One single port, known brand, with a UL or ETL mark. Nothing in the clock limits the current"
+  },
+  {
+   "name": "USB-C data cable",
+   "count": 1,
+   "note": "Only to load the software the first time"
+  },
+  {
+   "name": "Small zip ties, 2.5 mm wide",
+   "count": 15,
+   "note": "6 sensors, 3 motor boards, 4 connectors, 1 ESP32 and 1 power lead. Buy a bag"
+  },
+  {
+   "name": "Stick-on cable clip",
+   "count": 1
+  },
+  {
+   "name": "Super glue or epoxy",
+   "note": "For the magnets and the knob"
+  },
+  {
+   "name": "Printer paper, thin tape and putty"
+  }
+ ],
+ "tools": [
+  "Long 2 mm hex driver, slim shaft, 100 mm or longer",
+  "Short 2 mm hex key",
+  "Small screwdriver, for the sensor trimmers",
+  "Scissors",
+  "Meter, to check plus and minus"
+ ],
+ "inputs": [
+  "0 <= main.hundreds <= 23",
+  "0 <= main.tens <= 23",
+  "0 <= main.ones <= 23"
+ ],
+ "flexible": [
+  "digit_1.flap_0",
+  "digit_1.flap_1",
+  "digit_1.flap_2",
+  "digit_1.flap_3",
+  "digit_1.flap_4",
+  "digit_1.flap_5",
+  "digit_1.flap_6",
+  "digit_1.flap_7",
+  "digit_1.flap_8",
+  "digit_1.flap_9",
+  "digit_1.flap_10",
+  "digit_1.flap_11",
+  "digit_1.flap_12",
+  "digit_1.flap_13",
+  "digit_1.flap_14",
+  "digit_1.flap_15",
+  "digit_1.flap_16",
+  "digit_1.flap_17",
+  "digit_1.flap_18",
+  "digit_1.flap_19",
+  "digit_1.flap_20",
+  "digit_1.flap_21",
+  "digit_1.flap_22",
+  "digit_1.flap_23"
+ ],
+ "steps": [
+  {
+   "title": "Try the fit test before printing more",
+   "note": "The fit test plate has a spare drum, four flaps and two gauges.\nMotor shaft: push it into each hole of the small gauge. The middle hole should slide on snugly by hand.\nWall piece: lay a sensor board in its slot, then lay the motor over it. Both should sit flat.\nSpare drum: the four flaps should swing freely.\nCheck before you go on: note which gauge hole fits best and anything that is too tight or loose. The sizes can be changed before you print the other plates.",
+   "show": [
+    "digit_1.motor",
+    "digit_1.sensor"
+   ]
+  },
+  {
+   "title": "Run a screw in and out of the deep holes",
+   "note": "The screws cut their own thread. The first time is the stiffest, so do it while the parts are open in front of you.\nUse one M3 x 8 and the long 2 mm driver. Turn it in straight until it is nearly home, then take it out.\nDo 20 holes: 10 in the back of the face, 4 in the corner posts of the case, 1 in each leg and 2 in the clamp block on the back.\nStop when it gets snug. Forcing it strips the plastic.",
+   "moves": [
+    {
+     "on": "shell",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Tie the four lever connectors to the back",
+   "note": "Lay the back flat with its printed words up.\nPut a lever connector in each of the four pockets along the top. Levers face you, wire holes face the bottom edge.\nHold each one with a small zip tie through the slots beside it. The tie lies in the groove on the outside. Cut off the tail.",
+   "moves": [
+    {
+     "on": "back",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "lever_1",
+      "lever_2",
+      "lever_3",
+      "lever_4"
+     ],
+     "on": "back",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Tie in the three motor boards",
+   "note": "Turn each board so that its printed words read the right way up: the IN1 to IN4 pins on the left, the + and - pins at the bottom.\nSet it between its corner posts. Pass a zip tie across the lower end of the black chip, just below the white socket.\nLeave the small jumper cap beside the + and - pins where it is. Without it the motor gets no power.\nCheck before you go on: nothing covers the white socket or any pin.",
+   "moves": [
+    {
+     "add": [
+      "driver_1",
+      "driver_2",
+      "driver_3"
+     ],
+     "on": "back",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Tie in the ESP32",
+   "note": "Load the software onto it first, over USB, as the setup page says. Then take the USB cable off.\nPins face you, and the USB socket points to the bottom edge.\nThe corner with the 5V pin goes beside the printed 5V. The corner with the TX pin goes beside the printed TX.\nHold it with a zip tie down the middle, between the two rows of pins.\nCheck before you go on: upside down would put power on the wrong pins.",
+   "moves": [
+    {
+     "add": "controller",
+     "on": "back",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the power lead",
+   "note": "The charger stays unplugged until a step says to plug it in.\nPush the bare end of the lead through the round hole from outside. Pull through about 15 cm.\nLay it in the groove, put the clamp over it, and drive in the two M3 x 10 screws.\nPut a zip tie round the lead and through the small tunnel above the clamp. Pull it tight.\nCheck before you go on: tug the lead hard from outside. It must not move.",
+   "moves": [
+    {
+     "add": "clamp",
+     "on": "back",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "screw_13",
+      "screw_14"
+     ],
+     "on": "clamp",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Wire the power on the back",
+   "note": "Use red for 5 V, black for GND and orange for 3.3 V.\nBlack: link the two GND connectors. Left GND takes motor board 1 - and ESP32 GND. Right GND takes motor boards 2 - and 3 -.\nRed: 5V takes the + of all three motor boards, and the ESP32 pin 5V.\nOrange: 3.3V takes the ESP32 pin 3V3.\nTo connect a wire: lift the lever, push the pin in up to its plastic end, close the lever, then tug the wire. If it comes out, do it again.\nIf you see anything from 5V going to a sensor or to the 3V3 pin, stop and move it. That would break the board.",
+   "wires": [
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "lever_2",
+      "10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "to": [
+      "lever_4",
+      "-10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "driver_1",
+      "-6.8 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_2",
+      "-10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "via": [
+      [
+       "-72 mm",
+       "80 mm",
+       "58 mm"
+      ],
+      [
+       "-60 mm",
+       "80 mm",
+       "96 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "-7.62 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "lever_2",
+      "-5.3 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "driver_2",
+      "-6.8 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_4",
+      "-5.3 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "driver_3",
+      "-6.8 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_4",
+      "0.0 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.4 mm",
+     "from": [
+      "driver_1",
+      "-4.3 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_3",
+      "-10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "via": [
+      [
+       "-70 mm",
+       "78 mm",
+       "58 mm"
+      ],
+      [
+       "8 mm",
+       "78 mm",
+       "94 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.4 mm",
+     "from": [
+      "driver_2",
+      "-4.3 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_3",
+      "-5.3 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "via": [
+      [
+       "2 mm",
+       "80 mm",
+       "58 mm"
+      ],
+      [
+       "14 mm",
+       "80 mm",
+       "96 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.4 mm",
+     "from": [
+      "driver_3",
+      "-4.3 mm",
+      "-11.3 mm",
+      "10 mm"
+     ],
+     "to": [
+      "lever_3",
+      "0.0 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "-10.16 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "lever_3",
+      "5.3 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "-5.08 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "lever_1",
+      "-10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "via": [
+      [
+       "-30 mm",
+       "84 mm",
+       "98 mm"
+      ],
+      [
+       "-90 mm",
+       "84 mm",
+       "94 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the motor signals on the back",
+   "note": "Twelve female to female wires, from the ESP32 to the IN pins.\nMotor board 1: pins 1, 2, 3, 4 to IN1, IN2, IN3, IN4.\nMotor board 2: pins 5, 6, 7, 8 to IN1, IN2, IN3, IN4.\nMotor board 3: pins 9, 10, 11, TX to IN1, IN2, IN3, IN4.\nThe pin names are on the hidden side of the ESP32, so count from the printed 5V and TX corners with the pin map.",
+   "wires": [
+    {
+     "color": "yellow",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "-2.54 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_1",
+      "-10.8 mm",
+      "10.2 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "0.00 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_1",
+      "-10.8 mm",
+      "7.66 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "2.54 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_1",
+      "-10.8 mm",
+      "5.12 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "purple",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "5.08 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_1",
+      "-10.8 mm",
+      "2.58 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "yellow",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "7.62 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_2",
+      "-10.8 mm",
+      "10.2 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "-7.62 mm",
+      "10.16 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_2",
+      "-10.8 mm",
+      "7.66 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "10.16 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_2",
+      "-10.8 mm",
+      "5.12 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "purple",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "7.62 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_2",
+      "-10.8 mm",
+      "2.58 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "yellow",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "5.08 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_3",
+      "-10.8 mm",
+      "10.2 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "2.54 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_3",
+      "-10.8 mm",
+      "7.66 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "0.00 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_3",
+      "-10.8 mm",
+      "5.12 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "purple",
+     "d": "1.4 mm",
+     "from": [
+      "controller",
+      "7.62 mm",
+      "-10.16 mm",
+      "9.5 mm"
+     ],
+     "to": [
+      "driver_3",
+      "-10.8 mm",
+      "2.58 mm",
+      "10 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect the power lead, red and black",
+   "note": "Swapped wires would overheat the motors and boards, so check which is which, even if they are red and black. Plug the lead into the charger with the bare ends held apart, and touch a meter to them: about +5 V means that the red probe is on plus. Then unplug it.\nPlus goes to 5V. Minus goes to the right GND.\nNo meter? Ask someone who has one.\nCheck before you go on: no bare metal shows at any connector, every wire passes a tug, and someone who knows electronics has looked it over.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "1.4 mm",
+     "from": [
+      "clamp",
+      "46 mm",
+      "98 mm",
+      "48 mm"
+     ],
+     "to": [
+      "lever_3",
+      "10.6 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "via": [
+      [
+       "40 mm",
+       "82 mm",
+       "60 mm"
+      ],
+      [
+       "29 mm",
+       "82 mm",
+       "96 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "clamp",
+      "46 mm",
+      "98 mm",
+      "48 mm"
+     ],
+     "to": [
+      "lever_4",
+      "5.3 mm",
+      "-10.5 mm",
+      "5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lean the back in its two stands",
+   "note": "Set the two leaning stands about 14 cm apart, with their low ends toward you.\nDrop the bottom edge of the back into the slots, words facing you.\nIt leans like a cookbook, so you can see and reach every connector.",
+   "moves": [
+    {
+     "on": "back",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lay a sensor in the frame",
+   "note": "The sensor goes on before the motor, because the motor covers its tip.\nLay the frame with the slotted wall up. Lay the board in the slanted slot: the fork with the small black sensor toward the big round hole, the pins toward the edge.\nThe blue trimmer faces up. The flat marked face of the small black sensor faces down into the frame.\nPress the black sensor gently down until it touches the floor of its pocket, about 3 mm. Its legs bend. A bit of tape over it helps to keep it there.\nHold the board with two zip ties, 2.5 mm wide, through the slots on each side. Put their square heads on the outside, and cut off the tails.\nCheck before you go on: look inside. Nothing sticks out past the wall.",
+   "moves": [
+    {
+     "on": "digit_1.frame_box",
+     "up": "-x"
+    },
+    {
+     "add": "digit_1.sensor",
+     "on": "digit_1.frame_box",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the motor over the sensor",
+   "note": "Lay the motor on the same side, with its shaft through the big hole. Turn it so that its two ears cover the two holes and the blue box points away from the sensor.\nPush two M3 x 8 screws through from inside the frame. Put a nut on each, behind the motor ears, and hold it with a finger while you tighten.\nCheck before you go on: the motor lies flat and does not rock on the sensor.",
+   "moves": [
+    {
+     "add": "digit_1.shaft",
+     "on": "digit_1.motor",
+     "from": "+x"
+    },
+    {
+     "add": "digit_1.motor",
+     "on": "digit_1.frame_box",
+     "from": "-x"
+    },
+    {
+     "add": "digit_1.motor_screws",
+     "on": "digit_1.frame_box",
+     "from": "+x",
+     "with": "hex_key",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "digit_1.nut_a",
+      "digit_1.nut_b"
+     ],
+     "on": "digit_1.motor",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Push three wires onto the sensor",
+   "note": "The names are printed on the sensor board: A0, G, + and D0. Go by the names, because the order can differ between boards.\nOrange on +: male to female wire.\nBlack on G: male to female wire.\nYellow on D0: female to female wire.\nLeave A0 empty. These three wires stay on from now on.",
+   "moves": [
+    {
+     "on": "digit_1.frame_box",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Find the right side of the magnet",
+   "note": "Small magnets are dangerous if swallowed. Two or more can pinch the gut together and need emergency care, so keep them away from children and pets.\nPut a magnet in the small round pocket at the M end of the empty drum. Cover it with one layer of thin tape.\nStand the frame upright and push the drum, M end first, all the way onto the motor shaft. Turn it until the flats line up.\nPlug this digit into the leaning back as digit 1: orange to 3.3V, black to the left GND, yellow to ESP32 pin 12, and the white motor plug into motor board 1.\nPlug in the charger. The drum should turn until it finds the magnet, then stop. Press Re-home in Home Assistant to turn it again. The second light on the sensor changes each time the magnet passes.\nIf it makes one and a half turns and gives up, turn the blue trimmer a little and press Re-home. Still nothing? Unplug the charger, turn the magnet over and try again.\nFault stays on in Home Assistant until all three digits are connected. That is normal.",
+   "moves": [
+    {
+     "on": "digit_1.frame_box",
+     "up": "+z"
+    },
+    {
+     "add": "digit_1.magnet",
+     "on": "digit_1.drum",
+     "from": "-x"
+    },
+    {
+     "add": "digit_1.drum",
+     "on": "digit_1.frame_box",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Glue the magnet in",
+   "note": "Unplug the charger. Pull the drum straight off the shaft.\nMark the side of the magnet that faced out. Push it out through the small hole behind it, put a small drop of glue in the pocket, and press it back with the mark facing out. Wipe off any extra glue.\nLet the glue set fully, as its label says.\nCheck before you go on: the magnet is level with the plastic or just below it."
+  },
+  {
+   "title": "Snap the wheel into the drum",
+   "note": "The wheel goes in the other end of the drum, the one without the M. Its three fingers point into the drum.\nTurn it until the fingers meet the three windows, then push until it clicks and sits flat.",
+   "moves": [
+    {
+     "add": "digit_1.wheel",
+     "on": "digit_1.drum",
+     "from": "+x",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Load the 24 flaps",
+   "note": "Stand the drum on the drum stand, M end down. Its post stops the drum turning. Lay the cap on top.\nStart at the small notch in the rim of the drum. Go clockwise as you look down: blank, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, book. Then the same twelve again.\nFor each flap: lift the cap a little and turn its arrow to the next slot. Put the lower pin in its hole, then swing the upper pin in through the gap in the cap.\nThe side with the top half of the flap's own number faces the flap that went in before it.\nCheck before you go on: read the flaps round in order. Changing one later means taking the digit apart.",
+   "moves": [
+    {
+     "add": [
+      "digit_1.flap_0",
+      "digit_1.flap_1",
+      "digit_1.flap_2",
+      "digit_1.flap_3",
+      "digit_1.flap_4",
+      "digit_1.flap_5",
+      "digit_1.flap_6",
+      "digit_1.flap_7",
+      "digit_1.flap_8",
+      "digit_1.flap_9",
+      "digit_1.flap_10",
+      "digit_1.flap_11",
+      "digit_1.flap_12",
+      "digit_1.flap_13",
+      "digit_1.flap_14",
+      "digit_1.flap_15",
+      "digit_1.flap_16",
+      "digit_1.flap_17",
+      "digit_1.flap_18",
+      "digit_1.flap_19",
+      "digit_1.flap_20",
+      "digit_1.flap_21",
+      "digit_1.flap_22",
+      "digit_1.flap_23"
+     ],
+     "on": "digit_1.drum",
+     "from": "-y"
+    },
+    {
+     "add": "digit_1.cap",
+     "on": "digit_1.wheel",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Lock the cap and try every flap",
+   "note": "Turn the cap until its three ribs drop into the notches and it sits flat. The gap is now between two slots, so no flap can get out.\nFlick each flap. Every one should swing freely.\nUntil the lid is on, only its weight holds the cap. Keep the drum upright."
+  },
+  {
+   "title": "Wrap the flaps round the drum",
+   "note": "Cut a strip of printer paper 25 mm wide and the full length of the sheet.\nFold all the flaps the same way round, clockwise as you look down, so that each lies on the next like the pages of a closed fan.\nWind the strip snugly round the middle and tape its end to itself. The bundle should be no wider than 80 mm.\nCheck before you go on: clockwise. The other way, the flaps jam in the frame."
+  },
+  {
+   "title": "Lay the frame on its side prop",
+   "note": "Lay the frame on the side prop with the motor hanging down inside, and the open side up.\nThe low lips of the prop sit round the edges of the frame. Let the wires come out at the back.\nThe open front of the frame faces you.",
+   "moves": [
+    {
+     "on": "digit_1.frame_box",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Lower the drum into the frame",
+   "note": "Lift the drum by its two ends with a finger on the cap. Lower it straight in, but about 7 mm off center, away from the bar that crosses the open front. It comes to rest on the motor shaft.\nSnip the paper strip and pull it out through the open front. Take care not to nick a flap.\nSlide the drum onto the shaft while you turn it slowly the other way, counterclockwise as you look down. If a flap catches on the bar, keep turning that way and never back.\nKeep turning gently until the drum drops about 5 mm. That is the flats of the shaft lining up. Never push hard."
+  },
+  {
+   "title": "Close the digit with its lid",
+   "note": "Lower the lid with its round pin into the middle of the cap. It should sit flat on the frame.\nHold the frame with one hand. Put in the three M3 x 8 screws and tighten each a little at a time.\nStand the digit up. Flaps drop into place.\nCheck before you go on: flick the top front flap. It should fall by itself.\nTo get the drum out again, lay the digit on the prop, take the lid off and lift the drum straight up. The flaps need no strip for that.",
+   "moves": [
+    {
+     "add": "digit_1.lid",
+     "on": "digit_1.frame_box",
+     "from": "+x"
+    },
+    {
+     "add": "digit_1.lid_screws",
+     "on": "digit_1.lid",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "digit_1.frame_box",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Test this digit on the table",
+   "note": "Stand the digit in front of the leaning back. Plug it in as digit 1, as you did for the magnet.\nPlug in the charger. It now shows the hundreds, and it stays blank below 100. So set the number in Home Assistant to 200, then 500, then 900, and check for 2, 5 and 9.\nIf it stops a flap early or late, set Digit 1 Offset as the calibration page says.\nUnplug the charger before you touch any wire.\nCheck before you go on: it is right ten times in a row.",
+   "moves": [
+    {
+     "on": "digit_1.frame_box",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Make two more digits the same way",
+   "note": "Repeat the steps from the sensor to the test. All three digits are the same.\nNow connect all three. Put a bit of tape marked 1, 2 or 3 on each. Set the number to 888 and set the three offsets. Each offset belongs to its place, so keep the digits in this order.\nDigit 2: yellow to pin 13, black to the left GND. Digit 3: yellow to pin RX, black to the right GND. Orange always goes to 3.3V.\nThen unplug the charger, and take the three digits off the back: the white plugs, and the far ends of the sensor wires. Leave the wires on the sensors.",
+   "moves": [
+    {
+     "add": "digit_2",
+     "on": "digit_1.frame_box",
+     "from": "+x"
+    },
+    {
+     "add": "digit_3",
+     "on": "digit_2.frame_box",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the legs onto the case",
+   "note": "The case has nothing in it yet, so there is room for your hand.\nTurn the case upside down on a soft cloth. Set a leg on it so that it leans outward, to the nearer end. The small tooth on the case fits its pocket.\nHold the leg there. From inside the case, drive an M3 x 8 screw up into it with the short hex key. A bit of putty holds the screw on the key. Reach the front two through the front, and the rear two through the back.\nDo all four, then stick a rubber foot under each.",
+   "moves": [
+    {
+     "on": "shell",
+     "up": "-z"
+    },
+    {
+     "add": [
+      "leg_1",
+      "leg_2",
+      "leg_3",
+      "leg_4"
+     ],
+     "on": "shell",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "pad_1",
+      "pad_2",
+      "pad_3",
+      "pad_4"
+     ],
+     "on": "shell",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "screw_5",
+      "screw_7"
+     ],
+     "on": "shell",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "25 mm"
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screw_6",
+      "screw_8"
+     ],
+     "on": "shell",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "25 mm"
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the knob",
+   "note": "It is only for looks. Put a little glue on its stem and push it into the hole on the right side, as seen from the front.",
+   "moves": [
+    {
+     "on": "shell",
+     "up": "+z"
+    },
+    {
+     "add": "knob",
+     "on": "shell",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Lay the face down on four pads",
+   "note": "Put a soft cloth on the table. Set out the four round printed pads in a row: one near each end of the face, and one on each side of the middle window.\nLay the face on them, front down, with its windows clear of the pads.\nThe pads hold the face just high enough to meet the screws."
+  },
+  {
+   "title": "Lower the case over the face",
+   "note": "Hold the case with its front edge down and its legs pointing the same way as the words on the face, which is the bottom.\nLower it straight over the face until its edge rests on the cloth. The face slides up inside.\nLook down through the back: the four long guide tubes point at four holes in the face.",
+   "moves": [
+    {
+     "on": "shell",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "face",
+      "trim",
+      "words"
+     ],
+     "on": "shell",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the face in from behind",
+   "note": "Put a little putty on the tip of the long driver to hold an M3 x 8 screw.\nLower it down a guide tube and turn it in. Do all four, then tighten each a little more. They pull the face up against its stops.\nStand the clock up on its legs. Take the pads away.\nCheck before you go on: press each corner of the face. It should not move.",
+   "moves": [
+    {
+     "add": [
+      "screw_1",
+      "screw_2",
+      "screw_3",
+      "screw_4"
+     ],
+     "on": "shell",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "shell",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide the digits in from behind",
+   "note": "Keep the clock standing on its legs, with its back toward you.\nHold a digit upright with its window facing away from you. Let its wires trail out behind.\nSlide it in along its place, lifted about 1.5 mm, until it touches the face. Then lower it, so that the slot in its floor drops over the peg.\nFrom behind, digit 1 goes on the right, digit 2 in the middle and digit 3 on the left.\nCheck before you go on: pull each digit gently. It should stay on its peg.",
+   "moves": [
+    {
+     "add": "digit_1.frame_box",
+     "on": "face",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "1.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fix each digit with two screws",
+   "note": "Use the long driver, with putty to hold the screw.\nEach digit has two troughs along its roof. They guide the driver to two holes near the top of the face.\nSix M3 x 8 screws, two for each digit. Stop when they are snug.\nA dropped screw lands in the trough. Tip the clock back to get it out.",
+   "moves": [
+    {
+     "add": [
+      "screw_15",
+      "screw_16",
+      "screw_17",
+      "screw_18",
+      "screw_19",
+      "screw_20"
+     ],
+     "on": "face",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Lean the back behind the clock and reconnect",
+   "note": "The charger is unplugged. Put the two stands behind the clock, low ends touching its rear feet. Set the back in them, words facing the clock.\nStand at the front of the clock and look down over its top. You see the inside of the back the right way up.\nWhite motor plugs first: each into the motor board straight behind it.\nOrange, all three: 3.3V. Black, digits 1 and 2: left GND. Black, digit 3: right GND.\nYellow: digit 1 to pin 12, digit 2 to pin 13, digit 3 to pin RX.\nHold the top edge of the back while you push a pin in. Tug each wire.\nCheck before you go on: no sensor wire goes to 5V."
+  },
+  {
+   "title": "Test it with the back still open",
+   "note": "Go through the list once more: + and - of the lead are right, every wire passes a tug, no bare metal shows, and USB is not connected.\nUse a charger with one single port, 5 V and 2.4 to 3 A, from a known brand. Never have USB and the charger connected together.\nPlug it in. All three drums should turn within a few seconds, then stop at the right number.\nIf anything smells, smokes or gets too hot to touch, unplug it at once.\nUnplug the charger again."
+  },
+  {
+   "title": "Tuck the wires away",
+   "note": "Loop the spare length of the wires over the four hooks between the motor boards.\nKeep wires away from the top end of the ESP32, because its aerial is there.\nKeep them out of the gaps between the digits and the sides of the case."
+  },
+  {
+   "title": "Close the back",
+   "note": "Lift the back off its stands. Bring it up straight and push it on slowly, and feel for wires that get caught.\nPut in the four M3 x 8 screws, one in each corner.\nCheck before you go on: the back sits flat all round. If it springs away, a wire is caught. Open it and look, and do not pull it shut with the screws.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "shell",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "screw_9",
+      "screw_10",
+      "screw_11",
+      "screw_12"
+     ],
+     "on": "back",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put it on the shelf",
+   "note": "Fix the lead to the shelf with the cable clip, and leave a little slack at the clock. Then a pull on the cable pulls the clip, not the clock.\nPlug in the charger.\nSet the number of books in Home Assistant.",
+   "moves": [
+    {
+     "on": "shell",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "If a flap or digit ever breaks",
+   "note": "Unplug the charger. Take the four screws out of the back and lean it in its stands. Unplug only the digit that broke.\nUndo its two deep screws, lift it about 1.5 mm and slide it out.\nLay it on the side prop and take off the lid. Lift the cap a little, turn its gap to the broken flap and swap that flap.\nPut it back in the same order, and test it before you close the back."
+  }
+ ]
+}

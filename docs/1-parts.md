@@ -5,8 +5,8 @@
 | Buy | Uses | Get the right one |
 |---|---|---|
 | Waveshare **ESP32-S3-Zero-M** | 1 | The **-M** version has its pins already soldered |
-| **28BYJ-48 5 V** motor with **ULN2003** board | 3 (buy 5) | 5 V, not 12 V. The common board is nearly square, about 35 × 32 mm. A 40 × 20 mm one also fits |
-| **KY-024** linear hall sensor | 3 (buy 5) | Four pins: A0, G, +, D0 |
+| **28BYJ-48 5 V** motor with **ULN2003** board | 3 (buy 5) | 5 V, not 12 V. Get the nearly square board, about 35 × 32 mm |
+| **KY-024** linear hall sensor | 3 (buy 5) | Four pins: A0, G, +, D0. The bare board must be 32 to 37 mm long and 14 to 15.2 mm wide. Shops often list 45 mm, which counts the pins |
 | Magnet, neodymium disc, **4 × 2 mm** | 3 (buy 10) | |
 | **PCT-215** lever connector, 5-way | 4 | |
 | Jumper wires, **20 cm**, female to female | 15 (buy 20 or more) | |
@@ -20,7 +20,7 @@
 
 - 33 **M3 × 8** and 2 **M3 × 10** button-head screws
 - 6 M3 nuts
-- About 15 small zip ties, 2.5 mm wide
+- 15 small zip ties, 2.5 mm wide (buy a bag)
 - 4 stick-on rubber feet, 8 × 2 mm
 - 1 stick-on cable clip
 - Super glue or epoxy, for the magnets and the knob
@@ -30,19 +30,21 @@
 - **2 mm hex driver with a slim shaft at least 100 mm long.** Ten screws sit deep in the case, and a normal short key won't reach
 - Short 2 mm hex key, for the leg screws
 - Small screwdriver, for the sensor trimmers
-- A little putty or tape, to hold a screw on the driver
+- A little putty, to hold a screw on the driver
+- A meter, to check plus and minus on the power lead
+- Scissors, thin tape and a sheet of printer paper
 
 ## Filament (PLA)
 
 | Colour | About | Used for |
 |---|---|---|
-| Turquoise | 400 g | Case, back, lettering |
-| Dark | 325 g | Flaps, drums, frames, fit test |
-| Cream | 100 g | Face, numbers |
+| Turquoise | 395 g | Case, back, lettering |
+| Dark | 385 g | Flaps, drums, frames, fit test, assembly helpers |
+| Cream | 102 g | Face, numbers |
 | Brown | 11 g | Legs |
-| Gold | 4 g | Trim, knob |
+| Gold | 3 g | Trim, knob |
 
-Brims, colour changes and failed prints are extra. One 1 kg roll of each is plenty.
+These come from slicing the final files. Colour changes and failed prints are extra. One 1 kg roll of each is plenty.
 
 ## Safety
 

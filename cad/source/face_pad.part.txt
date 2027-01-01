@@ -1,0 +1,12 @@
+partdown 3
+part "Helper: face pad" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Four of these lift the clock face to its place while the case lies face down over it.
+  sketch pad_plan on xy { pad = circle(d: 18 mm) }
+  pad = extrude(pad_plan, 4.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

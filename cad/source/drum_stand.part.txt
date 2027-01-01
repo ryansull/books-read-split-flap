@@ -1,0 +1,19 @@
+partdown 3
+part "Helper: drum stand" {
+  material "PLA"
+  color "#2a211c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Holds a drum upright while its flaps go in. The flat-sided post stops it turning.
+  sketch foot_plan on xy { foot = circle(d: 76 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  // why: the column stays inside the magnet's pocket, so nothing presses on a fresh magnet.
+  sketch column_plan on xy(3 mm) { column = circle(d: 15 mm) }
+  column = extrude(column_plan, 11 mm)
+  root = chamfer(edges(foot.top, column), 2 mm)
+  sketch post_plan on xy(14 mm) { post = circle(d: 4.8 mm) & rect(2.8 mm, 8 mm) }
+  post = extrude(post_plan, 5.5 mm)
+  tip = chamfer(edges(post.end), 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
