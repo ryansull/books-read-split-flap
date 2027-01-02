@@ -1,6 +1,6 @@
 # 4. Step-by-step assembly
 
-There is also a [printable PDF](assembly-guide.pdf) of this page, and the same steps in 3D in the **Build it** tab of the design.
+There is also a [printable PDF](assembly-guide.pdf), which adds the software and calibration pages, and the same steps in 3D in the **Build it** tab of the design.
 
 - "Left" and "right" are always as seen from the **front** of the clock.
 - Every screw is **M3 × 8**, except the two **M3 × 10** in the lead clamp. They cut their own thread, so stop when they are snug.
@@ -38,7 +38,7 @@ There is also a [printable PDF](assembly-guide.pdf) of this page, and the same s
 
 ## Part A: the back, with all its wiring
 
-You need plate 09, and the software already on the ESP32 ([step 3 of the guides](3-setup.md)).
+You need plate 09, and the software already on the ESP32 ([how](3-setup.md)).
 
 ### 3. Tie the four lever connectors to the back
 

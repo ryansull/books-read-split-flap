@@ -8,6 +8,7 @@ Do this **before wiring anything**, with only the USB cable connected to the boa
 2. Add a new device, skip its set-up steps, and open its file with **Edit**.
 3. Replace everything in it with [`firmware/books-counter.yaml`](../firmware/books-counter.yaml).
 4. Open **Secrets** and add the five lines from [`secrets.example.yaml`](../firmware/secrets.example.yaml), with your own WiFi details, key and passwords. **Never put these on GitHub.**
+   - To make the key, open Home Assistant's **Terminal & SSH** app, type `openssl rand -base64 32`, and copy the line it prints.
 5. Choose **Install**, then **Manual download**, then the factory format. The first build can take a while.
 6. Connect the board to your computer with the USB-C data cable. In Chrome or Edge, open [web.esphome.io](https://web.esphome.io), choose **Connect**, then **Install**, and pick the file you downloaded.
    - If the computer can't see the board, hold its **BOOT** button while you plug it in.
